@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>물과 건강 | 관리자</title>
+<style>
+:root{--ink:#19332e;--muted:#647873;--green:#246b57;--mint:#eaf3ef;--line:#dce8e2;--bg:#f5f8f6}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;line-height:1.5}
+main{max-width:1100px;margin:30px auto;padding:22px;background:#fff;border-radius:18px;box-shadow:0 8px 35px #183b2a10}
+h1{margin:0 0 6px;font-size:25px}.muted{color:var(--muted);font-size:14px}
+.card{border:1px solid var(--line);border-radius:14px;padding:18px;margin:18px 0}
+input{width:100%;padding:12px;border:1px solid var(--line);border-radius:9px;font:inherit;margin:6px 0 12px}
+button{border:0;border-radius:10px;padding:11px 15px;font:inherit;font-weight:700;cursor:pointer;background:var(--green);color:#fff;margin:4px}
+button.secondary{background:var(--mint);color:var(--green)}button:disabled{opacity:.5;cursor:not-allowed}
+.hidden{display:none!important}.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:720px}th,td{padding:10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{background:var(--mint)}
+.table-wrap{overflow:auto}.detail{white-space:pre-wrap;background:#f7faf8;padding:12px;border-radius:9px;font-size:13px}
+.status{padding:12px;background:var(--mint);border-radius:10px;margin:12px 0;font-size:14px}
+@media(max-width:600px){main{margin:0;border-radius:0;padding:16px}.toolbar{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body><main>
+<h1>물과 건강 | 관리자 페이지</h1>
+<p class="muted">관리자 계정으로 로그인하면 제출된 설문과 퀴즈 결과를 확인하고 CSV 파일로 내려받을 수 있습니다.</p>
+<div class="card" id="loginCard">
+ <h2>관리자 로그인</h2>
+ <label>이메일</label><input id="email" type="email" autocomplete="username" placeholder="관리자 이메일">
+ <label>비밀번호</label><input id="password" type="password" autocomplete="current-password" placeholder="비밀번호">
+ <button onclick="login()">로그인</button>
+ <p class="muted">관리자 계정은 Supabase 프로젝트의 Authentication에서 미리 생성해야 합니다.</p>
+</div>
+<section id="dashboard" class="hidden">
+ <div class="toolbar">
+  <div><strong id="who"></strong><div class="muted" id="count">응답을 불러오는 중...</div></div>
+  <div><button class="secondary" onclick="loadResponses()">새로고침</button><button onclick="downloadCSV()">CSV 다운로드</button><button class="secondary" onclick="logout()">로그아웃</button></div>
+ </div>
+ <div id="status" class="status hidden"></div>
+ <div class="table-wrap card">
+  <table><thead><tr><th>제출 시각</th><th>정보 확인 습관</th><th>사전 지식</th><th>인지한 오염 요인</th><th>퀴즈 점수</th><th>상세</th></tr></thead><tbody id="rows"></tbody></table>
+ </div>
+ <div class="card"><h2>응답 상세</h2><div id="detail" class="muted">표에서 상세 버튼을 누르면 응답 내용을 볼 수 있습니다.</div></div>
+</section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
+const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
+const configured = SUPABASE_URL.startsWith("https://") && !SUPABASE_URL.includes("YOUR_") && !SUPABASE_ANON_KEY.includes("YOUR_");
+const db = configured ? window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY) : null;
+let allRows=[];
+function showStatus(message){const el=document.getElementById("status");el.textContent=message;el.classList.remove("hidden")}
+async function login(){
+ if(!db){alert("먼저 Supabase URL과 anon key를 입력해 주세요.");return}
+ const email=document.getElementById("email").value.trim(),password=document.getElementById("password").value;
+ const {data,error}=await db.auth.signInWithPassword({email,password});
+ if(error){alert("로그인 실패: "+error.message);return}
+ await verifyAdmin(data.user);
+}
+async function verifyAdmin(user){
+ const {data,error}=await db.from("water_health_admins").select("user_id").eq("user_id",user.id).maybeSingle();
+ if(error||!data){await db.auth.signOut();alert("이 계정은 관리자 권한이 없습니다.");return}
+ document.getElementById("loginCard").classList.add("hidden");
+ document.getElementById("dashboard").classList.remove("hidden");
+ document.getElementById("who").textContent=user.email+" 로그인됨";
+ await loadResponses();
+}
+async function loadResponses(){
+ const {data:userData}=await db.auth.getUser();
+ if(!userData.user)return;
+ const {data,error}=await db.from("water_health_responses").select("*").order("submitted_at",{ascending:false});
+ if(error){showStatus("응답을 불러오지 못했습니다: "+error.message);return}
+ allRows=data||[];
+ document.getElementById("count").textContent="총 "+allRows.length+"건의 응답";
+ const tbody=document.getElementById("rows");tbody.innerHTML="";
+ allRows.forEach((r,i)=>{
+  const s=r.survey||{},q=r.quiz||{};
+  const tr=document.createElement("tr");
+  const vals=[new Date(r.submitted_at||r.created_at).toLocaleString("ko-KR"),s.water_info_check_frequency||"",s.perceived_knowledge||"",Array.isArray(s.known_pollutants)?s.known_pollutants.join(", "):"",`${q.score??"-"} / ${q.total??"-"}`];
+  vals.forEach(v=>{const td=document.createElement("td");td.textContent=v;tr.appendChild(td)});
+  const td=document.createElement("td"),btn=document.createElement("button");btn.textContent="상세";btn.onclick=()=>showDetail(i);td.appendChild(btn);tr.appendChild(td);tbody.appendChild(tr);
+ });
+}
+function showDetail(i){
+ const r=allRows[i],s=r.survey||{},q=r.quiz||{};
+ const output={
+  제출시각:r.submitted_at||r.created_at,
+  설문:s,
+  퀴즈결과:q
+ };
+ document.getElementById("detail").innerHTML="";
+ const pre=document.createElement("pre");pre.className="detail";pre.textContent=JSON.stringify(output,null,2);
+ document.getElementById("detail").appendChild(pre);
+}
+function csvEscape(v){const s=String(v??"");return '"'+s.replace(/"/g,'""')+'"'}
+function downloadCSV(){
+ const headers=["제출시각","정보확인습관","사전지식","인지한오염요인","추가의견","퀴즈점수","총문항수","문항별응답"];
+ const lines=[headers.map(csvEscape).join(",")];
+ allRows.forEach(r=>{const s=r.survey||{},q=r.quiz||{};lines.push([
+  r.submitted_at||r.created_at,s.water_info_check_frequency,s.perceived_knowledge,
+  Array.isArray(s.known_pollutants)?s.known_pollutants.join(" / "):"",s.question_or_comment,
+  q.score,q.total,Array.isArray(q.answers)?q.answers.map((v,i)=>`Q${i+1}:${v+1}`).join(" / "):""
+ ].map(csvEscape).join(","))});
+ const blob=new Blob(["\ufeff"+lines.join("\r\n")],{type:"text/csv;charset=utf-8"});
+ const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="water_health_responses.csv";a.click();URL.revokeObjectURL(url);
+}
+async function logout(){await db.auth.signOut();document.getElementById("dashboard").classList.add("hidden");document.getElementById("loginCard").classList.remove("hidden")}
+(async()=>{if(!db){showStatus("Supabase 설정이 필요합니다. 아래 안내 파일을 따라 URL과 anon key를 입력하세요.");return}
+ const {data}=await db.auth.getSession();if(data.session)await verifyAdmin(data.session.user)})();
+</script></body></html>

@@ -37,6 +37,7 @@ a{color:var(--green);font-weight:650}
  <h1>물과 건강,<br>얼마나 알고 있나요?</h1>
  <p class="sub">수질 오염과 건강의 관계를 살펴보고, 일상에서 실천할 수 있는 안전 정보를 알아보는 학습 페이지입니다.</p>
  <div class="progress"><span class="bar active" id="p1"></span><span class="bar" id="p2"></span><span class="bar" id="p3"></span></div>
+ <div class="note" id="connectionNotice">응답 제출 기능은 데이터베이스 설정 후 사용할 수 있습니다.</div>
 </header>
 
 <section id="step1">
@@ -113,11 +114,31 @@ a{color:var(--green);font-weight:650}
  <div id="quiz"></div>
  <button class="primary" onclick="gradeQuiz()">퀴즈 제출하기</button>
  <div id="quizResult" class="result hidden" aria-live="polite"></div>
+ <button class="primary" id="sendButton" onclick="submitResponse()" disabled>결과 제출하기</button>
+ <div id="submitStatus" class="note hidden" aria-live="polite"></div>
  <button class="secondary" onclick="restart()">처음부터 다시 하기</button>
 </section>
 <footer>수질·건강 교육 프로젝트 시안 · 실제 수질 검사 또는 건강 진단을 대신하지 않습니다.</footer>
 </main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
+// 1) Supabase 프로젝트 생성 후 아래 두 값을 입력하세요.
+// Project URL과 anon/publishable key는 브라우저에 공개해도 되지만,
+// service_role 키는 절대 여기에 넣으면 안 됩니다.
+const SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
+const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
+let db = null;
+const configured = SUPABASE_URL.startsWith("https://") &&
+  !SUPABASE_URL.includes("YOUR_") && !SUPABASE_ANON_KEY.includes("YOUR_");
+if (configured && window.supabase) {
+  db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  document.getElementById("connectionNotice").textContent =
+    "응답 제출 기능이 연결되어 있습니다. 설문과 퀴즈를 마친 뒤 결과를 제출해 주세요.";
+} else {
+  document.getElementById("connectionNotice").textContent =
+    "현재 미연결 시안입니다. Supabase 설정 후 실제 응답을 저장할 수 있습니다.";
+}
+
 const qs=[
  {q:"1. 일부 중금속에 장기간 노출되면 건강에 영향을 줄 수 있다.",a:["맞다","아니다"],c:0,e:"일부 중금속은 노출량과 기간에 따라 신경계나 신장 등에 영향을 줄 수 있습니다."},
  {q:"2. 물이 맑고 냄새가 나지 않으면 마셔도 안전하다고 확신할 수 있다.",a:["맞다","아니다"],c:1,e:"외관이나 냄새만으로 모든 오염 물질의 존재 여부를 확인할 수 없습니다."},
@@ -126,14 +147,81 @@ const qs=[
 ];
 const quiz=document.getElementById('quiz');
 qs.forEach((q,i)=>{let d=document.createElement('div');d.className='card';d.innerHTML='<div class="question">'+q.q+'</div><div class="options">'+q.a.map((a,j)=>'<label class="option"><input type="radio" name="q'+i+'" value="'+j+'"> '+a+'</label>').join('')+'</div><div class="feedback hidden" id="f'+i+'" style="font-size:13px;margin-top:10px;color:#526a62"></div>';quiz.appendChild(d)});
+let latestScore = null;
+let submitted = false;
 function show(n){[1,2,3].forEach(i=>document.getElementById('step'+i).classList.toggle('hidden',i!==n));[1,2,3].forEach(i=>document.getElementById('p'+i).classList.toggle('active',i<=n));window.scrollTo({top:0,behavior:'smooth'})}
 function toEducation(){if(!document.querySelector('input[name=s1]:checked')||!document.querySelector('input[name=s2]:checked')){alert('1번과 2번 문항에 응답해 주세요.');return}show(2)}
 function backToSurvey(){show(1)}
 function toQuiz(){show(3)}
-function gradeQuiz(){let score=0,missing=false;qs.forEach((q,i)=>{let a=document.querySelector('input[name=q'+i+']:checked');if(!a)missing=true;else if(+a.value===q.c)score++});if(missing){alert('모든 문항에 답한 뒤 제출해 주세요.');return}
-qs.forEach((q,i)=>{let f=document.getElementById('f'+i);f.classList.remove('hidden');f.textContent=(+document.querySelector('input[name=q'+i+']:checked').value===q.c?'정답 · ':'오답 · ')+q.e});
-let r=document.getElementById('quizResult');r.classList.remove('hidden');r.innerHTML='<div class="topic">학습 결과</div><div class="score">'+score+' / '+qs.length+'점</div><p>'+ (score===4?'모든 문항을 맞혔습니다. 핵심 내용을 잘 이해했어요.':score>=2?'기본 내용을 이해하고 있습니다. 틀린 문항의 해설을 다시 확인해 보세요.':'교육 내용을 한 번 더 읽고 해설을 확인해 보세요.')+'</p><p style="font-size:12px;color:#526a62">이 점수는 교육 내용에 대한 정답률이며, 실제 건강 상태나 거주 지역의 수질 안전도를 나타내지 않습니다.</p>';r.scrollIntoView({behavior:'smooth',block:'nearest'})}
-function restart(){document.querySelectorAll('input').forEach(x=>{if(x.type==='radio'||x.type==='checkbox')x.checked=false});document.getElementById('curiosity').value='';document.querySelectorAll('.feedback').forEach(x=>x.classList.add('hidden'));document.getElementById('quizResult').classList.add('hidden');show(1)}
+function gradeQuiz(){
+ let score=0,missing=false,answers=[];
+ qs.forEach((q,i)=>{let a=document.querySelector('input[name=q'+i+']:checked');if(!a)missing=true;else {answers.push(+a.value);if(+a.value===q.c)score++}});
+ if(missing){alert('모든 문항에 답한 뒤 제출해 주세요.');return}
+ qs.forEach((q,i)=>{let f=document.getElementById('f'+i);f.classList.remove('hidden');f.textContent=(answers[i]===q.c?'정답 · ':'오답 · ')+q.e});
+ latestScore = score;
+ submitted = false;
+ const r=document.getElementById('quizResult');r.classList.remove('hidden');
+ r.innerHTML='<div class="topic">학습 결과</div><div class="score">'+score+' / '+qs.length+'점</div><p>'+ (score===4?'모든 문항을 맞혔습니다. 핵심 내용을 잘 이해했어요.':score>=2?'기본 내용을 이해하고 있습니다. 틀린 문항의 해설을 다시 확인해 보세요.':'교육 내용을 한 번 더 읽고 해설을 확인해 보세요.')+'</p><p style="font-size:12px;color:#526a62">이 점수는 교육 내용에 대한 정답률이며, 실제 건강 상태나 거주 지역의 수질 안전도를 나타내지 않습니다.</p>';
+ const send = document.getElementById("sendButton");
+ send.disabled = !db;
+ document.getElementById("submitStatus").classList.add("hidden");
+ r.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function collectResponse(){
+ const checked = name => document.querySelector('input[name="'+name+'"]:checked')?.value || null;
+ const selected = [...document.querySelectorAll('input[name="s3"]:checked')].map(x=>x.value);
+ const answers = qs.map((q,i)=>Number(document.querySelector('input[name="q'+i+'"]:checked').value));
+ return {
+   survey: {
+     water_info_check_frequency: checked("s1"),
+     perceived_knowledge: checked("s2"),
+     known_pollutants: selected,
+     question_or_comment: document.getElementById("curiosity").value.trim() || null
+   },
+   quiz: {
+     answers: answers,
+     score: latestScore,
+     total: qs.length,
+     correct: qs.map(q=>q.c)
+   },
+   submitted_at: new Date().toISOString()
+ };
+}
+async function submitResponse(){
+ const status = document.getElementById("submitStatus");
+ const button = document.getElementById("sendButton");
+ if(!db){alert("아직 데이터베이스가 연결되지 않았습니다.");return}
+ if(latestScore === null){alert("먼저 퀴즈를 제출해 주세요.");return}
+ if(submitted){alert("이미 제출한 결과입니다.");return}
+ button.disabled = true;
+ button.textContent = "제출 중...";
+ try{
+   const payload = collectResponse();
+   const {error} = await db.from("water_health_responses").insert(payload);
+   if(error) throw error;
+   submitted = true;
+   status.textContent = "제출이 완료되었습니다. 응답은 관리자 페이지에서 확인할 수 있습니다.";
+   status.classList.remove("hidden");
+   button.textContent = "제출 완료";
+ }catch(err){
+   console.error(err);
+   status.textContent = "제출에 실패했습니다. 인터넷 연결이나 데이터베이스 설정을 확인한 뒤 다시 시도해 주세요.";
+   status.classList.remove("hidden");
+   button.disabled = false;
+   button.textContent = "결과 제출하기";
+ }
+}
+function restart(){
+ if(submitted && !confirm("이미 제출한 결과는 데이터베이스에 저장되어 있습니다. 새 응답을 작성할까요?")) return;
+ document.querySelectorAll('input').forEach(x=>{if(x.type==='radio'||x.type==='checkbox')x.checked=false});
+ document.getElementById('curiosity').value='';
+ document.querySelectorAll('.feedback').forEach(x=>x.classList.add('hidden'));
+ document.getElementById('quizResult').classList.add('hidden');
+ document.getElementById('submitStatus').classList.add('hidden');
+ document.getElementById('sendButton').disabled = true;
+ document.getElementById('sendButton').textContent = "결과 제출하기";
+ latestScore=null; submitted=false; show(1);
+}
 </script>
 </body>
 </html>
