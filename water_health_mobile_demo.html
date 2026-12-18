@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#eaf3ef">
+<title>물과 건강 | 수질 이해 프로젝트</title>
+<style>
+:root{--ink:#19332e;--muted:#647873;--green:#246b57;--mint:#eaf3ef;--line:#dce8e2;--paper:#fff;--bg:#f5f8f6;--blue:#eaf2f8}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;line-height:1.55}
+.wrap{max-width:560px;margin:auto;min-height:100vh;background:var(--paper);padding:22px 18px 40px}
+header{padding:10px 2px 20px}.eyebrow{font-size:12px;letter-spacing:.12em;color:var(--green);font-weight:800}
+h1{font-size:27px;line-height:1.25;margin:8px 0}.sub{color:var(--muted);font-size:14px;margin:0}
+.progress{display:flex;gap:6px;margin:18px 0 24px}.bar{height:5px;flex:1;background:#e7eeea;border-radius:8px}.bar.active{background:var(--green)}
+.step-label{font-size:12px;color:var(--green);font-weight:800;margin-bottom:5px}
+h2{font-size:21px;margin:0 0 8px}.desc{font-size:14px;color:var(--muted);margin:0 0 20px}
+.card{border:1px solid var(--line);border-radius:16px;padding:16px;margin:13px 0;background:#fff}
+.question{font-weight:700;font-size:15px;margin-bottom:12px}
+.options{display:grid;gap:8px}.option{display:flex;align-items:flex-start;gap:9px;border:1px solid var(--line);padding:11px 12px;border-radius:11px;font-size:14px;cursor:pointer}.option:has(input:checked){border-color:var(--green);background:var(--mint)}
+input{accent-color:var(--green);margin-top:4px}
+.field{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff;color:var(--ink)}
+button{border:0;border-radius:12px;padding:14px 18px;font:inherit;font-weight:750;cursor:pointer}
+.primary{background:var(--green);color:white;width:100%;margin-top:18px}.secondary{background:var(--mint);color:var(--green);width:100%;margin-top:10px}
+.note{background:var(--blue);border-radius:13px;padding:13px;font-size:13px;color:#36556a;margin:15px 0}
+.topic{font-size:12px;color:var(--green);font-weight:800;margin-bottom:5px}.learn h3{font-size:17px;margin:0 0 7px}.learn p{font-size:14px;color:#425b54;margin:0}
+ul{padding-left:20px;font-size:14px;color:#425b54}li{margin:6px 0}
+.hidden{display:none!important}.result{background:var(--mint);padding:17px;border-radius:14px;margin-top:16px}.score{font-size:30px;font-weight:850;color:var(--green)}
+footer{font-size:11px;color:#87958f;text-align:center;margin-top:30px}
+a{color:var(--green);font-weight:650}
+@media(min-width:600px){body{padding:24px 0}.wrap{border-radius:22px;min-height:calc(100vh - 48px);box-shadow:0 8px 35px #183b2a10}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header>
+ <div class="eyebrow">ENVIRONMENT · HEALTH · TECHNOLOGY</div>
+ <h1>물과 건강,<br>얼마나 알고 있나요?</h1>
+ <p class="sub">수질 오염과 건강의 관계를 살펴보고, 일상에서 실천할 수 있는 안전 정보를 알아보는 학습 페이지입니다.</p>
+ <div class="progress"><span class="bar active" id="p1"></span><span class="bar" id="p2"></span><span class="bar" id="p3"></span></div>
+</header>
+
+<section id="step1">
+ <div class="step-label">STEP 01 · 사전 설문</div>
+ <h2>평소 수질에 대해 어떻게 생각하나요?</h2>
+ <p class="desc">현재 알고 있는 내용과 평소 물 이용 습관을 확인하는 설문입니다. 정답은 없으며, 응답은 학습 방향을 정하는 데 활용합니다.</p>
+ <div class="card">
+  <div class="question">1. 수돗물이나 식수의 안전 정보를 평소 확인하나요?</div>
+  <div class="options">
+   <label class="option"><input type="radio" name="s1" value="자주 확인한다"> 자주 확인한다</label>
+   <label class="option"><input type="radio" name="s1" value="가끔 확인한다"> 가끔 확인한다</label>
+   <label class="option"><input type="radio" name="s1" value="거의 확인하지 않는다"> 거의 확인하지 않는다</label>
+  </div>
+ </div>
+ <div class="card">
+  <div class="question">2. 수질 오염이 건강에 미치는 영향에 대해 얼마나 알고 있나요?</div>
+  <div class="options">
+   <label class="option"><input type="radio" name="s2" value="잘 알고 있다"> 잘 알고 있다</label>
+   <label class="option"><input type="radio" name="s2" value="일부 알고 있다"> 일부 알고 있다</label>
+   <label class="option"><input type="radio" name="s2" value="잘 모른다"> 잘 모른다</label>
+  </div>
+ </div>
+ <div class="card">
+  <div class="question">3. 다음 중 들어본 적 있는 수질 오염 요인은 무엇인가요? (복수 선택)</div>
+  <div class="options">
+   <label class="option"><input type="checkbox" name="s3" value="중금속"> 중금속</label>
+   <label class="option"><input type="checkbox" name="s3" value="병원성 미생물"> 병원성 미생물</label>
+   <label class="option"><input type="checkbox" name="s3" value="농약·화학물질"> 농약·화학물질</label>
+   <label class="option"><input type="checkbox" name="s3" value="잘 모르겠다"> 잘 모르겠다</label>
+  </div>
+ </div>
+ <div class="card">
+  <div class="question">4. 수질 및 식수 안전에 관해 가장 궁금한 내용은 무엇인가요?</div>
+  <textarea id="curiosity" class="field" rows="3" placeholder="예: 물속 중금속이 몸에 어떤 영향을 주는지"></textarea>
+ </div>
+ <button class="primary" onclick="toEducation()">설문 제출하고 교육 보기</button>
+</section>
+
+<section id="step2" class="hidden">
+ <div class="step-label">STEP 02 · 핵심 교육</div>
+ <h2>수질 오염과 건강의 관계</h2>
+ <p class="desc">대표적인 오염 요인과 인체에 미칠 수 있는 영향을 간단히 알아봅니다.</p>
+ <article class="card learn">
+  <div class="topic">01 · 중금속</div><h3>몸에 축적될 수 있는 물질</h3>
+  <p>납, 수은, 카드뮴 등 일부 중금속은 노출량과 기간, 물질의 종류에 따라 신경계·신장 등 건강에 해를 줄 수 있습니다. 특히 반복적이거나 장기간 노출되는 상황을 주의해야 합니다.</p>
+ </article>
+ <article class="card learn">
+  <div class="topic">02 · 병원성 미생물</div><h3>감염성 질환을 일으킬 수 있는 요인</h3>
+  <p>물에 병원성 세균, 바이러스, 원생동물 등이 섞이면 설사나 구토 등 위장관 질환을 일으킬 수 있습니다. 안전한 식수 공급과 적절한 정수·소독이 중요한 이유입니다.</p>
+ </article>
+ <article class="card learn">
+  <div class="topic">03 · 농약 및 기타 화학물질</div><h3>물질마다 위험성과 영향이 다름</h3>
+  <p>농업·산업 활동 등에서 유래한 화학물질이 수계로 유입될 수 있습니다. 건강 영향은 물질의 종류, 농도, 노출 경로와 기간에 따라 달라지므로 하나의 기준으로 모두 판단할 수 없습니다.</p>
+ </article>
+ <div class="note"><strong>꼭 기억하세요.</strong> 물이 맑고 냄새가 없다고 해서 반드시 안전한 것은 아닙니다. 반대로 외관만으로 오염 여부를 판단할 수도 없습니다. 식수 안전은 공인된 검사 결과와 관리 정보를 확인해야 합니다.</div>
+ <article class="card learn">
+  <div class="topic">04 · 생활 속 확인 방법</div><h3>안전한 물 이용을 위한 습관</h3>
+  <ul>
+   <li>수돗물 수질은 지자체나 공식 수질 정보에서 확인하기</li>
+   <li>정수기와 물 저장 용기는 안내된 주기에 맞춰 관리하기</li>
+   <li>오염이 의심되는 물은 임의로 마시거나 안전하다고 판단하지 않기</li>
+   <li>이상 상황은 학교·시설 관리자 또는 관할 기관에 알리기</li>
+  </ul>
+ </article>
+ <div class="note">더 알아보기: <a href="https://www.waternow.go.kr/" target="_blank" rel="noopener">국가상수도정보시스템</a>에서 수돗물 관련 정보를 확인할 수 있습니다.</div>
+ <button class="primary" onclick="toQuiz()">교육 내용 확인하고 퀴즈 풀기</button>
+ <button class="secondary" onclick="backToSurvey()">설문 다시 보기</button>
+</section>
+
+<section id="step3" class="hidden">
+ <div class="step-label">STEP 03 · 학습 확인 퀴즈</div>
+ <h2>배운 내용을 확인해 볼까요?</h2>
+ <p class="desc">교육에서 다룬 내용을 바탕으로 풀어보세요. 제출하면 점수와 해설을 확인할 수 있습니다.</p>
+ <div id="quiz"></div>
+ <button class="primary" onclick="gradeQuiz()">퀴즈 제출하기</button>
+ <div id="quizResult" class="result hidden" aria-live="polite"></div>
+ <button class="secondary" onclick="restart()">처음부터 다시 하기</button>
+</section>
+<footer>수질·건강 교육 프로젝트 시안 · 실제 수질 검사 또는 건강 진단을 대신하지 않습니다.</footer>
+</main>
+<script>
+const qs=[
+ {q:"1. 일부 중금속에 장기간 노출되면 건강에 영향을 줄 수 있다.",a:["맞다","아니다"],c:0,e:"일부 중금속은 노출량과 기간에 따라 신경계나 신장 등에 영향을 줄 수 있습니다."},
+ {q:"2. 물이 맑고 냄새가 나지 않으면 마셔도 안전하다고 확신할 수 있다.",a:["맞다","아니다"],c:1,e:"외관이나 냄새만으로 모든 오염 물질의 존재 여부를 확인할 수 없습니다."},
+ {q:"3. 병원성 미생물이 오염된 물을 통해 전파되면 어떤 문제가 발생할 수 있나요?",a:["위장관 감염","시력 향상","골격 성장 촉진"],c:0,e:"일부 병원성 미생물은 설사나 구토 등을 동반하는 위장관 감염을 일으킬 수 있습니다."},
+ {q:"4. 수질 안전을 확인할 때 가장 신뢰할 수 있는 방법은 무엇인가요?",a:["물의 색깔만 관찰하기","냄새를 맡아보기","공식 검사 및 수질 관리 정보 확인하기"],c:2,e:"수질은 눈이나 냄새만으로 판단하기 어려우므로 공인된 검사와 관리 정보를 확인해야 합니다."}
+];
+const quiz=document.getElementById('quiz');
+qs.forEach((q,i)=>{let d=document.createElement('div');d.className='card';d.innerHTML='<div class="question">'+q.q+'</div><div class="options">'+q.a.map((a,j)=>'<label class="option"><input type="radio" name="q'+i+'" value="'+j+'"> '+a+'</label>').join('')+'</div><div class="feedback hidden" id="f'+i+'" style="font-size:13px;margin-top:10px;color:#526a62"></div>';quiz.appendChild(d)});
+function show(n){[1,2,3].forEach(i=>document.getElementById('step'+i).classList.toggle('hidden',i!==n));[1,2,3].forEach(i=>document.getElementById('p'+i).classList.toggle('active',i<=n));window.scrollTo({top:0,behavior:'smooth'})}
+function toEducation(){if(!document.querySelector('input[name=s1]:checked')||!document.querySelector('input[name=s2]:checked')){alert('1번과 2번 문항에 응답해 주세요.');return}show(2)}
+function backToSurvey(){show(1)}
+function toQuiz(){show(3)}
+function gradeQuiz(){let score=0,missing=false;qs.forEach((q,i)=>{let a=document.querySelector('input[name=q'+i+']:checked');if(!a)missing=true;else if(+a.value===q.c)score++});if(missing){alert('모든 문항에 답한 뒤 제출해 주세요.');return}
+qs.forEach((q,i)=>{let f=document.getElementById('f'+i);f.classList.remove('hidden');f.textContent=(+document.querySelector('input[name=q'+i+']:checked').value===q.c?'정답 · ':'오답 · ')+q.e});
+let r=document.getElementById('quizResult');r.classList.remove('hidden');r.innerHTML='<div class="topic">학습 결과</div><div class="score">'+score+' / '+qs.length+'점</div><p>'+ (score===4?'모든 문항을 맞혔습니다. 핵심 내용을 잘 이해했어요.':score>=2?'기본 내용을 이해하고 있습니다. 틀린 문항의 해설을 다시 확인해 보세요.':'교육 내용을 한 번 더 읽고 해설을 확인해 보세요.')+'</p><p style="font-size:12px;color:#526a62">이 점수는 교육 내용에 대한 정답률이며, 실제 건강 상태나 거주 지역의 수질 안전도를 나타내지 않습니다.</p>';r.scrollIntoView({behavior:'smooth',block:'nearest'})}
+function restart(){document.querySelectorAll('input').forEach(x=>{if(x.type==='radio'||x.type==='checkbox')x.checked=false});document.getElementById('curiosity').value='';document.querySelectorAll('.feedback').forEach(x=>x.classList.add('hidden'));document.getElementById('quizResult').classList.add('hidden');show(1)}
+</script>
+</body>
+</html>
