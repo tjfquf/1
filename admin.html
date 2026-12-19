@@ -64,6 +64,10 @@ button.secondary{
   background:var(--mint);
   color:var(--green);
 }
+button.danger{
+  background:#b54747;
+  color:#fff;
+}
 button:disabled{opacity:.5;cursor:not-allowed}
 .hidden{display:none!important}
 .toolbar{
@@ -77,7 +81,7 @@ table{
   width:100%;
   border-collapse:collapse;
   font-size:13px;
-  min-width:650px;
+  min-width:700px;
 }
 th,td{
   padding:10px;
@@ -175,6 +179,7 @@ th{background:var(--mint)}
           <th>사전 설문</th>
           <th>퀴즈 점수</th>
           <th>상세</th>
+          <th>삭제</th>
         </tr>
       </thead>
       <tbody id="rows"></tbody>
@@ -377,11 +382,13 @@ async function loadResponses(){
     const tr = document.createElement("tr");
     const td = document.createElement("td");
 
-    td.colSpan = 5;
+    td.colSpan = 6;
     td.textContent = "아직 제출된 응답이 없습니다.";
 
     tr.appendChild(td);
     tbody.appendChild(tr);
+
+    document.getElementById("status").classList.add("hidden");
     return;
   }
 
@@ -413,18 +420,77 @@ async function loadResponses(){
       tr.appendChild(td);
     });
 
-    const td = document.createElement("td");
-    const btn = document.createElement("button");
+    // 상세 버튼
+    const detailTd = document.createElement("td");
+    const detailBtn = document.createElement("button");
 
-    btn.textContent = "상세";
-    btn.onclick = ()=>showDetail(i);
+    detailBtn.textContent = "상세";
+    detailBtn.onclick = ()=>showDetail(i);
 
-    td.appendChild(btn);
-    tr.appendChild(td);
+    detailTd.appendChild(detailBtn);
+    tr.appendChild(detailTd);
+
+    // 삭제 버튼
+    const deleteTd = document.createElement("td");
+    const deleteBtn = document.createElement("button");
+
+    deleteBtn.textContent = "삭제";
+    deleteBtn.className = "danger";
+
+    deleteBtn.onclick = ()=>deleteResponse(r.id,deleteBtn);
+
+    deleteTd.appendChild(deleteBtn);
+    tr.appendChild(deleteTd);
+
     tbody.appendChild(tr);
   });
 
   document.getElementById("status").classList.add("hidden");
+}
+
+// 응답 삭제
+async function deleteResponse(id,button){
+  if(id===null || id===undefined){
+    alert("응답의 ID를 확인할 수 없어 삭제할 수 없습니다.");
+    return;
+  }
+
+  const confirmed = confirm(
+    "이 설문 결과를 삭제하시겠습니까?\n\n삭제한 결과는 복구할 수 없습니다."
+  );
+
+  if(!confirmed) return;
+
+  if(button) button.disabled = true;
+
+  const {data,error} = await db
+    .from("water_health_responses")
+    .delete()
+    .eq("id",id)
+    .select("id");
+
+  if(error){
+    alert("삭제하지 못했습니다.\n"+error.message);
+    if(button) button.disabled = false;
+    return;
+  }
+
+  if(!data || data.length===0){
+    alert(
+      "삭제된 응답이 없습니다.\nSupabase의 DELETE 권한 또는 RLS 정책을 확인해 주세요."
+    );
+    if(button) button.disabled = false;
+    return;
+  }
+
+  // 상세 화면 초기화
+  document.getElementById("detail").textContent =
+    "표에서 상세 버튼을 누르면 응답 내용을 볼 수 있습니다.";
+
+  alert("설문 결과가 삭제되었습니다.");
+
+  // 목록과 응답 개수 갱신
+  await loadResponses();
 }
 
 // 답변 번호를 실제 선택지로 변환
@@ -600,6 +666,8 @@ function downloadCSV(){
 // 로그아웃
 async function logout(){
   await db.auth.signOut();
+
+  allRows = [];
 
   document.getElementById("dashboard").classList.add("hidden");
   document.getElementById("loginCard").classList.remove("hidden");
