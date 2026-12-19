@@ -17,6 +17,10 @@
   --paper:#fff;
   --bg:#f5f8f6;
   --blue:#eaf2f8;
+  --correct:#dff3e5;
+  --correct-border:#32965a;
+  --wrong:#fde7e7;
+  --wrong-border:#d84b4b;
 }
 *{box-sizing:border-box}
 body{
@@ -71,11 +75,34 @@ h2{font-size:21px;margin:0 0 8px}
   border-radius:11px;
   font-size:14px;
   cursor:pointer;
+  transition:background .15s,border-color .15s;
 }
 .option:has(input:checked){
   border-color:var(--green);
   background:var(--mint);
 }
+
+/* 퀴즈 제출 후 정답·오답 표시 */
+.option.correct-answer{
+  border:2px solid var(--correct-border);
+  background:var(--correct);
+  color:#185b32;
+}
+.option.wrong-answer{
+  border:2px solid var(--wrong-border);
+  background:var(--wrong);
+  color:#a32929;
+}
+.option.correct-answer input{
+  accent-color:var(--correct-border);
+}
+.option.wrong-answer input{
+  accent-color:var(--wrong-border);
+}
+.option:has(input:disabled){
+  cursor:default;
+}
+
 input{accent-color:var(--green);margin-top:4px}
 button{
   border:0;
@@ -348,10 +375,6 @@ a{color:var(--green);font-weight:650}
       <li>
         화학물질 오염이 의심되는 물은 끓여 마시지 말고
         안전한 대체 식수 이용하기.
-      </li>
-      <li>
-        식기류에 세제가 남지 않도록 적정량의 세제를 사용하고
-        충분히 헹구기.
       </li>
     </ul>
   </article>
@@ -654,7 +677,6 @@ function gradePretest(){
     answers.push(Number(selected.value));
   }
 
-  // 점수화하지 않고 선택한 응답 번호만 저장
   pretestAnswers = answers;
   show(2);
 }
@@ -664,7 +686,7 @@ function toQuiz(){
   show(3);
 }
 
-// 퀴즈 채점
+// 퀴즈 채점 및 정답·오답 표시
 function gradeQuiz(){
   if(latestScore !== null) return;
 
@@ -686,7 +708,33 @@ function gradeQuiz(){
     if(answer===quizQs[i].c) score++;
   }
 
+  // 각 문항의 선택지를 초록색·빨간색으로 표시
   quizQs.forEach((q,i)=>{
+    const options = document.querySelectorAll(
+      'input[name="q'+i+'"]'
+    );
+
+    options.forEach(input=>{
+      const label = input.closest(".option");
+      const optionNumber = Number(input.value);
+
+      // 정답 선택지는 항상 초록색
+      if(optionNumber === q.c){
+        label.classList.add("correct-answer");
+      }
+
+      // 사용자가 선택한 답이 오답이면 빨간색
+      if(
+        input.checked &&
+        optionNumber !== q.c
+      ){
+        label.classList.add("wrong-answer");
+      }
+
+      // 제출 후 선택지를 변경할 수 없도록 설정
+      input.disabled = true;
+    });
+
     const feedback = document.getElementById("f"+i);
 
     feedback.classList.remove("hidden");
@@ -713,7 +761,6 @@ function gradeQuiz(){
 
   document.getElementById("gradeButton").disabled = true;
 
-  // 교육 자료로 돌아가는 버튼 표시
   document.getElementById("backToEducationButton")
     .classList.remove("hidden");
 
