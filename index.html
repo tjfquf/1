@@ -61,7 +61,6 @@ a{color:var(--green);font-weight:650}
 <section id="step1">
  <div class="step-label">STEP 01 · 사전 설문</div>
  <h2>수질 오염에 대해 어떻게 생각하나요?</h2>
- <p class="desc">현재 알고 있는 내용과 생각을 확인하기 위한 설문입니다. 응답에는 점수나 정답이 표시되지 않습니다.</p>
  <div id="pretest"></div>
  <button class="primary" id="pretestButton" onclick="gradePretest()">설문 제출하고 교육 자료 보기</button>
 </section>
@@ -104,7 +103,6 @@ a{color:var(--green);font-weight:650}
 
  <div class="note">더 알아보기: <a href="https://www.waternow.go.kr/" target="_blank" rel="noopener">국가상수도정보시스템</a>에서 수돗물 관련 정보를 확인할 수 있습니다.</div>
  <button class="primary" onclick="toQuiz()">교육 내용 확인하고 퀴즈 풀기</button>
- <button class="secondary" onclick="backToSurvey()">사전 설문 다시 보기</button>
 </section>
 
 <section id="step3" class="hidden">
@@ -117,7 +115,6 @@ a{color:var(--green);font-weight:650}
  <div id="submitStatus" class="note hidden" aria-live="polite"></div>
 </section>
 
-<footer>수질·건강 교육 프로젝트 시안 · 실제 수질 검사 또는 건강 진단을 대신하지 않습니다.</footer>
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -289,10 +286,6 @@ function gradePretest(){
   show(2);
 }
 
-function backToSurvey(){
-  show(1);
-}
-
 function toQuiz(){
   show(3);
 }
@@ -341,8 +334,7 @@ async function gradeQuiz(){
         : score>=3
           ? "기본 내용을 이해하고 있습니다. 틀린 문항의 해설을 다시 확인해 보세요."
           : "교육 내용을 한 번 더 읽고 해설을 확인해 보세요.")+
-    '</p>'+
-    '<p style="font-size:12px;color:#526a62">이 점수는 교육 내용에 대한 정답률이며, 실제 건강 상태나 거주 지역의 수질 안전도를 나타내지 않습니다.</p>';
+    '</p>';
 
   result.scrollIntoView({behavior:"smooth",block:"nearest"});
   await submitResponse();
