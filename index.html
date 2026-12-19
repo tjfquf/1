@@ -5,178 +5,484 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#eaf3ef">
 <title>물과 건강 | 수질 이해 프로젝트</title>
+
 <style>
-:root{--ink:#19332e;--muted:#647873;--green:#246b57;--mint:#eaf3ef;--line:#dce8e2;--paper:#fff;--bg:#f5f8f6;--blue:#eaf2f8}
+:root{
+  --ink:#19332e;
+  --muted:#647873;
+  --green:#246b57;
+  --mint:#eaf3ef;
+  --line:#dce8e2;
+  --paper:#fff;
+  --bg:#f5f8f6;
+  --blue:#eaf2f8;
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;line-height:1.55}
-.wrap{max-width:560px;margin:auto;min-height:100vh;background:var(--paper);padding:22px 18px 40px}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;
+  line-height:1.55;
+}
+.wrap{
+  max-width:560px;
+  margin:auto;
+  min-height:100vh;
+  background:var(--paper);
+  padding:22px 18px 40px;
+}
 header{padding:10px 2px 20px}
-.eyebrow{font-size:12px;letter-spacing:.12em;color:var(--green);font-weight:800}
+.eyebrow{
+  font-size:12px;
+  letter-spacing:.12em;
+  color:var(--green);
+  font-weight:800;
+}
 h1{font-size:27px;line-height:1.25;margin:8px 0}
 .sub{color:var(--muted);font-size:14px;margin:0}
 .progress{display:flex;gap:6px;margin:18px 0 24px}
 .bar{height:5px;flex:1;background:#e7eeea;border-radius:8px}
 .bar.active{background:var(--green)}
-.step-label{font-size:12px;color:var(--green);font-weight:800;margin-bottom:5px}
+.step-label{
+  font-size:12px;
+  color:var(--green);
+  font-weight:800;
+  margin-bottom:5px;
+}
 h2{font-size:21px;margin:0 0 8px}
 .desc{font-size:14px;color:var(--muted);margin:0 0 20px}
-.card{border:1px solid var(--line);border-radius:16px;padding:16px;margin:13px 0;background:#fff}
+.card{
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:16px;
+  margin:13px 0;
+  background:#fff;
+}
 .question{font-weight:700;font-size:15px;margin-bottom:12px}
 .options{display:grid;gap:8px}
-.option{display:flex;align-items:flex-start;gap:9px;border:1px solid var(--line);padding:11px 12px;border-radius:11px;font-size:14px;cursor:pointer}
-.option:has(input:checked){border-color:var(--green);background:var(--mint)}
+.option{
+  display:flex;
+  align-items:flex-start;
+  gap:9px;
+  border:1px solid var(--line);
+  padding:11px 12px;
+  border-radius:11px;
+  font-size:14px;
+  cursor:pointer;
+}
+.option:has(input:checked){
+  border-color:var(--green);
+  background:var(--mint);
+}
 input{accent-color:var(--green);margin-top:4px}
-button{border:0;border-radius:12px;padding:14px 18px;font:inherit;font-weight:750;cursor:pointer}
+button{
+  border:0;
+  border-radius:12px;
+  padding:14px 18px;
+  font:inherit;
+  font-weight:750;
+  cursor:pointer;
+}
 button:disabled{opacity:.5;cursor:not-allowed}
-.primary{background:var(--green);color:white;width:100%;margin-top:18px}
-.secondary{background:var(--mint);color:var(--green);width:100%;margin-top:10px}
-.note{background:var(--blue);border-radius:13px;padding:13px;font-size:13px;color:#36556a;margin:15px 0}
-.topic{font-size:12px;color:var(--green);font-weight:800;margin-bottom:5px}
+.primary{
+  background:var(--green);
+  color:white;
+  width:100%;
+  margin-top:18px;
+}
+.secondary{
+  background:var(--mint);
+  color:var(--green);
+  width:100%;
+  margin-top:10px;
+}
+.note{
+  background:var(--blue);
+  border-radius:13px;
+  padding:13px;
+  font-size:13px;
+  color:#36556a;
+  margin:15px 0;
+}
+.topic{
+  font-size:12px;
+  color:var(--green);
+  font-weight:800;
+  margin-bottom:5px;
+}
 .learn h3{font-size:17px;margin:0 0 7px}
 .learn p{font-size:14px;color:#425b54;margin:0}
-ul{padding-left:20px;font-size:14px;color:#425b54}
+.learn ul{
+  padding-left:20px;
+  font-size:14px;
+  color:#425b54;
+  margin:8px 0 0;
+}
 li{margin:6px 0}
 .hidden{display:none!important}
-.result{background:var(--mint);padding:17px;border-radius:14px;margin-top:16px}
-.score{font-size:30px;font-weight:850;color:var(--green)}
-.feedback{font-size:13px;margin-top:10px;color:#526a62}
-footer{font-size:11px;color:#87958f;text-align:center;margin-top:30px}
+.result{
+  background:var(--mint);
+  padding:17px;
+  border-radius:14px;
+  margin-top:16px;
+}
+.score{
+  font-size:30px;
+  font-weight:850;
+  color:var(--green);
+}
+.feedback{
+  font-size:13px;
+  margin-top:10px;
+  color:#526a62;
+}
 a{color:var(--green);font-weight:650}
-@media(min-width:600px){body{padding:24px 0}.wrap{border-radius:22px;min-height:calc(100vh - 48px);box-shadow:0 8px 35px #183b2a10}}
+@media(min-width:600px){
+  body{padding:24px 0}
+  .wrap{
+    border-radius:22px;
+    min-height:calc(100vh - 48px);
+    box-shadow:0 8px 35px #183b2a10;
+  }
+}
 </style>
 </head>
+
 <body>
 <main class="wrap">
+
 <header>
- <div class="eyebrow">ENVIRONMENT · HEALTH · TECHNOLOGY</div>
- <h1>물과 건강,<br>얼마나 알고 있나요?</h1>
- <p class="sub">수질 오염과 건강의 관계를 살펴보고, 일상에서 실천할 수 있는 안전 정보를 알아보는 학습 페이지입니다.</p>
- <div class="progress">
-  <span class="bar active" id="p1"></span>
-  <span class="bar" id="p2"></span>
-  <span class="bar" id="p3"></span>
- </div>
+  <div class="eyebrow">ENVIRONMENT · HEALTH · TECHNOLOGY</div>
+  <h1>물과 건강,<br>얼마나 알고 있나요?</h1>
+  <p class="sub">
+    수질 오염과 건강의 관계를 살펴보고,
+    일상에서 실천할 수 있는 안전 정보를 알아보는 학습 페이지입니다.
+  </p>
+
+  <div class="progress">
+    <span class="bar active" id="p1"></span>
+    <span class="bar" id="p2"></span>
+    <span class="bar" id="p3"></span>
+  </div>
 </header>
 
+<!-- STEP 01 : 사전 설문 -->
 <section id="step1">
- <div class="step-label">STEP 01 · 사전 설문</div>
- <h2>수질 오염에 대해 어떻게 생각하나요?</h2>
- <div id="pretest"></div>
- <button class="primary" id="pretestButton" onclick="gradePretest()">설문 제출하고 교육 자료 보기</button>
+  <div class="step-label">STEP 01 · 사전 설문</div>
+  <h2>수질 오염에 대해 어떻게 생각하나요?</h2>
+
+  <div id="pretest"></div>
+
+  <button class="primary" onclick="gradePretest()">
+    설문 제출하고 교육 자료 보기
+  </button>
 </section>
 
+<!-- STEP 02 : 교육 자료 -->
 <section id="step2" class="hidden">
- <div class="step-label">STEP 02 · 핵심 교육</div>
- <h2>수질 오염과 건강의 관계</h2>
- <p class="desc">대표적인 오염 요인과 인체에 미칠 수 있는 영향을 간단히 알아봅니다.</p>
+  <div class="step-label">STEP 02 · 핵심 교육</div>
+  <h2>수질 오염과 건강의 관계</h2>
+  <p class="desc">
+    주요 수질 오염물질과 유입 경로, 정수처리 과정 및 건강 영향을 알아봅니다.
+  </p>
 
- <article class="card learn">
-  <div class="topic">01 · 중금속</div>
-  <h3>몸에 축적될 수 있는 물질</h3>
-  <p>납, 수은, 카드뮴 등 일부 중금속은 노출량과 기간, 물질의 종류에 따라 신경계·신장 등 건강에 해를 줄 수 있습니다. 특히 반복적이거나 장기간 노출되는 상황을 주의해야 합니다.</p>
- </article>
+  <!-- ① 주요 수질 오염물질 -->
+  <article class="card learn">
+    <div class="topic">01 · 주요 수질 오염물질</div>
+    <h3>물속에 존재할 수 있는 오염물질</h3>
+    <ul>
+      <li>
+        <strong>납(Pb)</strong>:
+        중금속의 일종으로, 오래된 수도관이나 건물 내부 배관에서
+        물속으로 녹아 나올 수 있음.
+      </li>
+      <li>
+        <strong>질산염(NO₃⁻)</strong>:
+        비료나 가축분뇨 등에서 발생하며,
+        빗물에 씻겨 지하수로 이동할 수 있음.
+      </li>
+      <li>
+        <strong>병원성 미생물</strong>:
+        세균이나 바이러스 등이 포함되며,
+        오염된 물을 통해 감염병을 일으킬 수 있음.
+      </li>
+      <li>
+        <strong>유기물</strong>:
+        물속에서 분해될 때 산소를 소비함.
+        지나치게 많으면 물고기 등 수생 생물에 악영향을 줌.
+      </li>
+    </ul>
+  </article>
 
- <article class="card learn">
-  <div class="topic">02 · 병원성 미생물</div>
-  <h3>감염성 질환을 일으킬 수 있는 요인</h3>
-  <p>물에 병원성 세균, 바이러스, 원생동물 등이 섞이면 설사나 구토 등 위장관 질환을 일으킬 수 있습니다. 안전한 식수 공급과 적절한 정수·소독이 중요한 이유입니다.</p>
- </article>
+  <!-- ② 수질 오염과 유입 경로 -->
+  <article class="card learn">
+    <div class="topic">02 · 수질 오염과 유입 경로</div>
+    <h3>오염물질은 어디에서 발생할까?</h3>
+    <ul>
+      <li>
+        <strong>생활하수</strong> → 음식물 찌꺼기, 세제 등 → 유기물
+      </li>
+      <li>
+        <strong>농업·축산 활동</strong> → 비료, 가축분뇨 → 질산염
+      </li>
+      <li>
+        <strong>산업 활동</strong> → 공장 폐수 → 중금속 등
+      </li>
+      <li>
+        <strong>노후 수도관</strong> → 배관에서 녹아 나온 금속 성분 → 납
+      </li>
+      <li>
+        <strong>사람·동물의 분변</strong> → 병원성 미생물
+      </li>
+    </ul>
+  </article>
 
- <article class="card learn">
-  <div class="topic">03 · 농약 및 기타 화학물질</div>
-  <h3>물질마다 위험성과 영향이 다름</h3>
-  <p>농업·산업 활동 등에서 유래한 화학물질이 수계로 유입될 수 있습니다. 건강 영향은 물질의 종류, 농도, 노출 경로와 기간에 따라 달라지므로 하나의 기준으로 모두 판단할 수 없습니다.</p>
- </article>
+  <!-- ③ 기본 정수처리 과정 -->
+  <article class="card learn">
+    <div class="topic">03 · 기본 정수처리 과정</div>
+    <h3>수돗물은 어떻게 만들어질까?</h3>
+    <ul>
+      <li>
+        <strong>취수</strong>:
+        하천이나 호수에서 물을 가져옴.
+      </li>
+      <li>
+        <strong>응집</strong>:
+        작은 오염물질들을 서로 뭉치게 함.
+      </li>
+      <li>
+        <strong>침전</strong>:
+        뭉쳐진 오염물질을 아래로 가라앉힘.
+      </li>
+      <li>
+        <strong>여과</strong>:
+        남아 있는 작은 입자들을 걸러냄.
+      </li>
+      <li>
+        <strong>소독</strong>:
+        염소 등을 이용해 병원성 미생물을 제거하거나 불활성화함.
+      </li>
+      <li>
+        <strong>공급</strong>:
+        처리된 물을 가정과 학교 등에 보냄.
+      </li>
+    </ul>
+  </article>
 
- <div class="note"><strong>꼭 기억하세요.</strong> 물이 맑고 냄새가 없다고 해서 반드시 안전한 것은 아닙니다. 반대로 외관만으로 오염 여부를 판단할 수도 없습니다. 식수 안전은 공인된 검사 결과와 관리 정보를 확인해야 합니다.</div>
+  <article class="card learn">
+    <div class="topic">정수처리 과정 한눈에 보기</div>
+    <p style="font-weight:750;text-align:center;line-height:2">
+      취수 → 응집 → 침전<br>
+      ↓<br>
+      여과 → 소독 → 공급
+    </p>
+  </article>
 
- <article class="card learn">
-  <div class="topic">04 · 생활 속 확인 방법</div>
-  <h3>안전한 물 이용을 위한 습관</h3>
-  <ul>
-   <li>수돗물 수질은 지자체나 공식 수질 정보에서 확인하기</li>
-   <li>정수기와 물 저장 용기는 안내된 주기에 맞춰 관리하기</li>
-   <li>오염이 의심되는 물은 임의로 마시거나 안전하다고 판단하지 않기</li>
-   <li>이상 상황은 학교·시설 관리자 또는 관할 기관에 알리기</li>
-  </ul>
- </article>
+  <!-- ④ 화학물질 오염과 건강 -->
+  <article class="card learn">
+    <div class="topic">04 · 화학물질 오염이 의심될 때</div>
+    <h3>꼭 알아두세요!</h3>
+    <div class="note">
+      납이나 질산염 같은 화학물질은 물을 끓여도 제거되지 않습니다.
+      따라서 화학물질 오염이 의심되는 물은 마시지 말고
+      안전한 대체 식수를 이용해야 합니다.
+    </div>
 
- <div class="note">더 알아보기: <a href="https://www.waternow.go.kr/" target="_blank" rel="noopener">국가상수도정보시스템</a>에서 수돗물 관련 정보를 확인할 수 있습니다.</div>
- <button class="primary" onclick="toQuiz()">교육 내용 확인하고 퀴즈 풀기</button>
+    <h3>인체 노출 경로 및 사례</h3>
+    <ul>
+      <li>오염된 물, 농작물, 하천 어패류 섭취 등을 통해 노출될 수 있음.</li>
+      <li>
+        <strong>이타이-이타이병</strong>:
+        일본 광산촌에서 카드뮴에 오염된 농작물을 장기간 섭취하여 발생한 질병.
+      </li>
+      <li>
+        <strong>미나마타병</strong>:
+        일본 화학공장에서 배출된 메틸수은에 오염된 어패류를 섭취하여 발생한 질병.
+      </li>
+    </ul>
+
+    <h3 style="margin-top:18px">오염물질별 건강 영향</h3>
+    <ul>
+      <li>
+        <strong>페놀</strong>:
+        식수 오염 사고에서 복통·구토·설사 등의 증상이 보고됨.
+      </li>
+      <li>
+        <strong>메틸수은</strong>:
+        사지마비, 청력장애, 시야협착, 신경쇠약, 저림,
+        발성 및 보행 장애 등을 유발할 수 있음.
+      </li>
+    </ul>
+
+    <h3 style="margin-top:18px">노출 수준과 건강 영향</h3>
+    <ul>
+      <li>
+        <strong>납</strong>:
+        노출량과 노출 기간에 따라 건강 영향이 달라지며,
+        특히 어린이와 임산부 등은 주의가 필요함.
+      </li>
+      <li>
+        <strong>페놀류</strong>:
+        염소와 반응해 불쾌한 냄새가 강한 클로로페놀을 형성할 수 있음.
+        클로로페놀은 중추신경계에 영향을 줄 수 있음.
+      </li>
+    </ul>
+
+    <h3 style="margin-top:18px">취약 집단</h3>
+    <ul>
+      <li>
+        <strong>임산부</strong>:
+        유해 물질 노출은 태아의 발달에 영향을 줄 수 있으므로
+        더욱 주의해야 함.
+      </li>
+    </ul>
+
+    <h3 style="margin-top:18px">건강 예방 방법</h3>
+    <ul>
+      <li>
+        미생물 오염이 의심되는 경우에는 관계 기관의 안내에 따라
+        끓이기 등 적절한 조치를 취하기.
+      </li>
+      <li>
+        화학물질 오염이 의심되는 물은 끓여 마시지 말고
+        안전한 대체 식수 이용하기.
+      </li>
+      <li>
+        식기류에 세제가 남지 않도록 적정량의 세제를 사용하고
+        충분히 헹구기.
+      </li>
+    </ul>
+  </article>
+
+  <div class="note">
+    더 알아보기:
+    <a href="https://www.waternow.go.kr/" target="_blank" rel="noopener">
+      국가상수도정보시스템
+    </a>
+    에서 수돗물 관련 정보를 확인할 수 있습니다.
+  </div>
+
+  <button class="primary" onclick="toQuiz()">
+    교육 내용 확인하고 퀴즈 풀기
+  </button>
 </section>
 
+<!-- STEP 03 : 복습 퀴즈 -->
 <section id="step3" class="hidden">
- <div class="step-label">STEP 03 · 학습 확인 퀴즈</div>
- <h2>배운 내용을 확인해 볼까요?</h2>
- <p class="desc">교육에서 다룬 내용을 바탕으로 풀어보세요. 제출하면 점수와 해설을 확인할 수 있습니다.</p>
- <div id="quiz"></div>
- <button class="primary" id="quizSubmitButton" onclick="gradeQuiz()">퀴즈 제출하기</button>
- <div id="quizResult" class="result hidden" aria-live="polite"></div>
- <div id="submitStatus" class="note hidden" aria-live="polite"></div>
+  <div class="step-label">STEP 03 · 학습 확인 퀴즈</div>
+  <h2>배운 내용을 확인해 볼까요?</h2>
+  <p class="desc">
+    교육에서 다룬 내용을 바탕으로 풀어보세요.
+    제출하면 점수와 해설을 확인할 수 있습니다.
+  </p>
+
+  <div id="quiz"></div>
+
+  <button class="primary" id="gradeButton" onclick="gradeQuiz()">
+    퀴즈 제출하기
+  </button>
+
+  <div id="quizResult" class="result hidden" aria-live="polite"></div>
+
+  <div id="submitStatus" class="note hidden" aria-live="polite"></div>
+
+  <button
+    class="secondary hidden"
+    id="retrySubmitButton"
+    onclick="submitResponse()">
+    결과 전송 다시 시도
+  </button>
+
+  <button
+    class="secondary hidden"
+    id="backToEducationButton"
+    onclick="show(2)">
+    교육 자료로 돌아가기
+  </button>
 </section>
 
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <script>
-// Supabase 설정: 기존 프로젝트 연결 정보 유지
+// Supabase 설정
 const SUPABASE_URL = "https://mhhdnqdlpjbgittezmds.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_U_uEIEFGKgeJuUouJ9Kbuw_o4Mpcz1d";
 
 let db = null;
-const configured = SUPABASE_URL.startsWith("https://") &&
+
+const configured =
+  SUPABASE_URL.startsWith("https://") &&
   !SUPABASE_URL.includes("YOUR_") &&
   !SUPABASE_ANON_KEY.includes("YOUR_");
 
-if (configured && window.supabase) {
-  db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+if(configured && window.supabase){
+  db = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_ANON_KEY
+  );
 }
 
-// 사전 설문: 응답만 수집하며 정답, 점수, 해설은 표시하지 않음
+// 사전 설문
+// 응답만 수집하며 점수나 정답은 표시하지 않음
 const preQuestions = [
- {
-  q:"1. 물이 맑고 냄새가 나지 않는다면 오염 물질이 없다고 판단할 수 있다.",
-  a:["맞다","아니다"]
- },
- {
-  q:"2. 납, 수은과 같은 일부 중금속은 인체 건강에 영향을 줄 수 있다.",
-  a:["맞다","아니다"]
- },
- {
-  q:"3. 병원성 미생물에 오염된 물을 마시면 어떤 문제가 발생할 수 있는가?",
-  a:["위장관 감염","시력 향상","골격 성장 촉진"]
- },
- {
-  q:"4. 농경지에서 사용한 비료 성분이 물에 유입될 때 대표적으로 문제가 될 수 있는 물질은?",
-  a:["산소","질산염","헬륨"]
- },
- {
-  q:"5. 오래된 건물의 수도관이나 내부 배관은 식수에 금속 성분이 섞이는 원인이 될 수 있다.",
-  a:["맞다","아니다"]
- },
- {
-  q:"6. 식수 오염이 의심될 때 가장 적절한 행동은?",
-  a:["냄새만 확인하고 마신다","끓이면 모든 화학물질이 제거된다고 생각한다","안전성이 확인된 대체 식수를 이용한다"]
- }
+  {
+    q:"1. 물이 맑고 냄새가 나지 않는다면 오염 물질이 없다고 판단할 수 있다.",
+    a:["맞다","아니다"]
+  },
+  {
+    q:"2. 납, 수은과 같은 일부 중금속은 인체 건강에 영향을 줄 수 있다.",
+    a:["맞다","아니다"]
+  },
+  {
+    q:"3. 병원성 미생물에 오염된 물을 마시면 어떤 문제가 발생할 수 있는가?",
+    a:["위장관 감염","시력 향상","골격 성장 촉진"]
+  },
+  {
+    q:"4. 농경지에서 사용한 비료 성분이 물에 유입될 때 대표적으로 문제가 될 수 있는 물질은?",
+    a:["산소","질산염","헬륨"]
+  },
+  {
+    q:"5. 오래된 건물의 수도관이나 내부 배관은 식수에 금속 성분이 섞이는 원인이 될 수 있다.",
+    a:["맞다","아니다"]
+  },
+  {
+    q:"6. 식수 오염이 의심될 때 가장 적절한 행동은?",
+    a:[
+      "냄새만 확인하고 마신다",
+      "끓이면 모든 화학물질이 제거된다고 생각한다",
+      "안전성이 확인된 대체 식수를 이용한다"
+    ]
+  }
 ];
 
 const pretestEl = document.getElementById("pretest");
+
 preQuestions.forEach((q,i)=>{
   const card = document.createElement("div");
   card.className = "card";
-  card.innerHTML = '<div class="question"></div><div class="options"></div>';
+  card.innerHTML =
+    '<div class="question"></div><div class="options"></div>';
+
   card.querySelector(".question").textContent = q.q;
+
   const options = card.querySelector(".options");
+
   q.a.forEach((answer,j)=>{
     const label = document.createElement("label");
     label.className = "option";
+
     const input = document.createElement("input");
     input.type = "radio";
     input.name = "pre"+i;
     input.value = j;
-    label.append(input, document.createTextNode(answer));
+
+    label.append(input,document.createTextNode(answer));
     options.appendChild(label);
   });
+
   pretestEl.appendChild(card);
 });
 
@@ -184,137 +490,158 @@ let pretestAnswers = null;
 let latestScore = null;
 let quizAnswers = null;
 let submitted = false;
-let submitting = false;
 
-// 사용자가 제공한 복습 퀴즈 6문항
+// 복습 퀴즈 6문항
 // 정답 번호: 3, 2, 4, 1, 2, 4
 const quizQs = [
   {
-    q: "Q. 하천이나 지하수가 오염되지 않았더라도 가정에서 쓰는 수돗물에 납이 섞일 수 있는 경로는?",
-    a: [
+    q:"Q. 하천이나 지하수가 오염되지 않았더라도 가정에서 쓰는 수돗물에 납이 섞일 수 있는 경로는?",
+    a:[
       "소독에 쓰이는 염소가 물속 성분과 반응해 납으로 변해서 섞인다.",
       "하수처리시설에서 처리된 물이 수돗물 관으로 직접 흘러들어 섞인다.",
       "오래된 수도관이나 건물 내부 배관의 금속 성분이 물속으로 녹아 나온다.",
       "침전지 바닥에 가라앉은 찌꺼기가 다시 떠올라서 수돗물에 섞인다."
     ],
-    c: 2,
-    e: "오래된 수도관이나 건물 내부 배관의 금속 성분이 물속으로 녹아 나올 수 있습니다."
+    c:2,
+    e:"오래된 수도관이나 건물 내부 배관의 금속 성분이 물속으로 녹아 나올 수 있습니다."
   },
   {
-    q: "Q. 농경기에 사용한 비료 성분이 빗물에 씻겨 지하수로 유입될 수 있다. 이때 대표적으로 문제가 되는 오염물질은 무엇일까?",
-    a: ["납", "질산염", "병원성 미생물", "유기물"],
-    c: 1,
-    e: "비료 성분이 지하수로 유입될 때 대표적으로 문제가 되는 오염물질은 질산염입니다."
+    q:"Q. 농경기에 사용한 비료 성분이 빗물에 씻겨 지하수로 유입될 수 있다. 이때 대표적으로 문제가 되는 오염물질은 무엇일까?",
+    a:["납","질산염","병원성 미생물","유기물"],
+    c:1,
+    e:"비료 성분이 지하수로 유입될 때 대표적으로 문제가 되는 오염물질은 질산염입니다."
   },
   {
-    q: "Q. 먹는 물에서 중금속이나 질산염 같은 화학물질 오염이 의심될 때 해야하는 가장 적절한 행동은 무엇일까?",
-    a: [
+    q:"Q. 먹는 물에서 중금속이나 질산염 같은 화학물질 오염이 의심될 때 해야하는 가장 적절한 행동은 무엇일까?",
+    a:[
       "물을 그대로 오래 방치한다.",
       "물을 냉장 보관한다.",
       "물을 끓여 마신다.",
       "안전한 대체 식수를 이용한다."
     ],
-    c: 3,
-    e: "납이나 질산염 같은 화학물질은 끓인다고 제거되지 않으므로 안전한 대체 식수를 이용해야 합니다."
+    c:3,
+    e:"납이나 질산염 같은 화학물질은 끓인다고 제거되지 않으므로 안전한 대체 식수를 이용해야 합니다."
   },
   {
-    q: "페놀이 수도용 원수에 들어가 소독에 쓰이는 염소와 반응하면 페놀의 300~500배에 달하는 불쾌한 냄새를 내며 중추신경계에 독성을 미치는 물질인 ○○가 형성된다. ○○는 무엇인가?",
-    a: ["클로로페놀", "메틸수은", "카드뮴", "납"],
-    c: 0,
-    e: "정답은 클로로페놀입니다."
+    q:"페놀이 수도용 원수에 들어가 소독에 쓰이는 염소와 반응하면 페놀의 300~500배에 달하는 불쾌한 냄새를 내며 중추신경계에 독성을 미치는 물질인 ○○가 형성된다. ○○는 무엇인가?",
+    a:["클로로페놀","메틸수은","카드뮴","납"],
+    c:0,
+    e:"정답은 클로로페놀입니다."
   },
   {
-    q: "일본 화학공장에서 배출된 메틸수은에 오염된 하천의 어패류를 섭취하여 발생하는 질병의 이름은?",
-    a: ["뎅기열", "미나마타병", "이타이-이타이병", "링고병"],
-    c: 1,
-    e: "정답은 미나마타병입니다."
+    q:"일본 화학공장에서 배출된 메틸수은에 오염된 하천의 어패류를 섭취하여 발생하는 질병의 이름은?",
+    a:["뎅기열","미나마타병","이타이-이타이병","링고병"],
+    c:1,
+    e:"정답은 미나마타병입니다."
   },
   {
-    q: "다음 중 1991년 구미공단 페놀 유출 사건 및 페놀류와 관련된 설명으로 옳지 않은 것은?",
-    a: [
+    q:"다음 중 1991년 구미공단 페놀 유출 사건 및 페놀류와 관련된 설명으로 옳지 않은 것은?",
+    a:[
       "하천으로 유입된 페놀로 인해 경상도 일대의 수돗물 사용이 중단되었다.",
       "오염된 식수를 마신 시민들에게서 복통, 구토, 설사 등의 증상이 나타났다.",
       "페놀이 소독용 염소와 반응하면 불쾌한 냄새가 강한 클로로페놀이 형성된다.",
       "클로로페놀은 냄새만 유발할 뿐 인체에 영향을 주지 않는다."
     ],
-    c: 3,
-    e: "클로로페놀은 냄새만 유발한다고 단정할 수 없습니다."
+    c:3,
+    e:"클로로페놀은 냄새만 유발한다고 단정할 수 없습니다."
   }
 ];
 
-// 복습 퀴즈 화면 생성
+// 퀴즈 화면 생성
 const quizEl = document.getElementById("quiz");
+
 quizQs.forEach((q,i)=>{
   const card = document.createElement("div");
   card.className = "card";
+
   card.innerHTML =
-    '<div class="question"></div><div class="options"></div><div class="feedback hidden" id="f'+i+'"></div>';
+    '<div class="question"></div>' +
+    '<div class="options"></div>' +
+    '<div class="feedback hidden" id="f'+i+'"></div>';
+
   card.querySelector(".question").textContent = q.q;
+
   const options = card.querySelector(".options");
+
   q.a.forEach((answer,j)=>{
     const label = document.createElement("label");
     label.className = "option";
+
     const input = document.createElement("input");
     input.type = "radio";
     input.name = "q"+i;
     input.value = j;
-    label.append(input, document.createTextNode(answer));
+
+    label.append(input,document.createTextNode(answer));
     options.appendChild(label);
   });
+
   quizEl.appendChild(card);
 });
 
+// 화면 전환
 function show(n){
   [1,2,3].forEach(i=>{
-    document.getElementById("step"+i).classList.toggle("hidden",i!==n);
-    document.getElementById("p"+i).classList.toggle("active",i<=n);
+    document.getElementById("step"+i)
+      .classList.toggle("hidden",i!==n);
+
+    document.getElementById("p"+i)
+      .classList.toggle("active",i<=n);
   });
+
   window.scrollTo({top:0,behavior:"smooth"});
 }
 
+// 사전 설문 제출
 function gradePretest(){
   const answers = [];
+
   for(let i=0;i<preQuestions.length;i++){
-    const selected = document.querySelector('input[name="pre'+i+'"]:checked');
+    const selected =
+      document.querySelector('input[name="pre'+i+'"]:checked');
+
     if(!selected){
       alert("사전 설문 6문항에 모두 응답해 주세요.");
       return;
     }
+
     answers.push(Number(selected.value));
   }
+
   pretestAnswers = answers;
   show(2);
 }
 
+// 퀴즈로 이동
 function toQuiz(){
   show(3);
 }
 
-async function gradeQuiz(){
-  if(submitted || submitting) return;
-
-  // 전송에 실패한 경우 다시 채점하지 않고 전송만 재시도
-  if(latestScore !== null){
-    await submitResponse();
-    return;
-  }
+// 퀴즈 채점
+function gradeQuiz(){
+  if(latestScore !== null) return;
 
   let score = 0;
   const answers = [];
 
   for(let i=0;i<quizQs.length;i++){
-    const selected = document.querySelector('input[name="q'+i+'"]:checked');
+    const selected =
+      document.querySelector('input[name="q'+i+'"]:checked');
+
     if(!selected){
       alert("모든 퀴즈 문항에 답한 뒤 제출해 주세요.");
       return;
     }
+
     const answer = Number(selected.value);
     answers.push(answer);
+
     if(answer===quizQs[i].c) score++;
   }
 
   quizQs.forEach((q,i)=>{
     const feedback = document.getElementById("f"+i);
+
     feedback.classList.remove("hidden");
     feedback.textContent =
       (answers[i]===q.c ? "정답 · " : "오답 · ")+q.e;
@@ -325,6 +652,7 @@ async function gradeQuiz(){
 
   const result = document.getElementById("quizResult");
   result.classList.remove("hidden");
+
   result.innerHTML =
     '<div class="topic">학습 결과</div>'+
     '<div class="score">'+score+' / '+quizQs.length+'점</div>'+
@@ -336,11 +664,25 @@ async function gradeQuiz(){
           : "교육 내용을 한 번 더 읽고 해설을 확인해 보세요.")+
     '</p>';
 
-  result.scrollIntoView({behavior:"smooth",block:"nearest"});
-  await submitResponse();
+  document.getElementById("gradeButton").disabled = true;
+
+  // 교육 자료로 돌아가는 버튼 표시
+  document.getElementById("backToEducationButton")
+    .classList.remove("hidden");
+
+  document.getElementById("submitStatus")
+    .classList.add("hidden");
+
+  result.scrollIntoView({
+    behavior:"smooth",
+    block:"nearest"
+  });
+
+  // 퀴즈 제출 후 자동으로 관리자에게 전송
+  submitResponse();
 }
 
-// 사전 설문은 응답만 저장하고 점수·정답·등급은 저장하지 않음
+// 사전 설문은 응답만 저장하고 점수·정답은 저장하지 않음
 function collectResponse(){
   return {
     survey:{
@@ -356,51 +698,61 @@ function collectResponse(){
   };
 }
 
+// 관리자 DB에 결과 전송
 async function submitResponse(){
   const status = document.getElementById("submitStatus");
-  const button = document.getElementById("quizSubmitButton");
-
-  if(submitted || submitting) return;
+  const retryButton = document.getElementById("retrySubmitButton");
 
   if(!db){
     status.textContent =
-      "결과 전송에 실패했습니다. 데이터베이스 연결을 확인한 뒤 다시 시도해 주세요.";
+      "데이터베이스에 연결되지 않았습니다. 연결 설정을 확인해 주세요.";
+
     status.classList.remove("hidden");
-    button.disabled = false;
-    button.textContent = "결과 전송 다시 시도";
-    return;
-  }
-  if(pretestAnswers===null || latestScore===null || quizAnswers===null){
-    alert("사전 설문과 퀴즈를 모두 완료해 주세요.");
+    retryButton.classList.remove("hidden");
     return;
   }
 
-  submitting = true;
-  button.disabled = true;
-  button.textContent = "결과 전송 중...";
-  status.textContent = "퀴즈 결과를 제출하고 있습니다.";
+  if(pretestAnswers===null || latestScore===null){
+    return;
+  }
+
+  if(submitted){
+    return;
+  }
+
+  retryButton.disabled = true;
+  retryButton.textContent = "전송 중...";
+  status.textContent = "결과를 관리자에게 전송하고 있습니다.";
   status.classList.remove("hidden");
 
   try{
     const payload = collectResponse();
-    const {error} = await db.from("water_health_responses").insert(payload);
+
+    const {error} = await db
+      .from("water_health_responses")
+      .insert(payload);
+
     if(error) throw error;
 
     submitted = true;
-    status.textContent = "응답 해 주셔서 감사합니다.";
-    button.textContent = "제출 완료";
-    button.disabled = true;
+
+    status.textContent =
+      "제출이 완료되었습니다. 응답은 관리자 페이지에서 확인할 수 있습니다.";
+
+    retryButton.classList.add("hidden");
+
   }catch(err){
     console.error(err);
+
     status.textContent =
       "제출에 실패했습니다. 인터넷 연결이나 데이터베이스 설정을 확인한 뒤 다시 시도해 주세요.";
-    button.disabled = false;
-    button.textContent = "결과 전송 다시 시도";
-  }finally{
-    submitting = false;
+
+    retryButton.classList.remove("hidden");
+    retryButton.disabled = false;
+    retryButton.textContent = "결과 전송 다시 시도";
   }
 }
-
 </script>
+
 </body>
 </html>
