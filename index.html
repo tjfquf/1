@@ -7,27 +7,8 @@
 <title>물과 건강 | 수질 이해 프로젝트</title>
 <style>
 :root{--ink:#19332e;--muted:#647873;--green:#246b57;--mint:#eaf3ef;--line:#dce8e2;--paper:#fff;--bg:#f5f8f6;--blue:#eaf2f8}
-*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;line-height:1.55}
-.wrap{max-width:560px;margin:auto;min-height:100vh;background:var(--paper);padding:22px 18px 40px}
-header{padding:10px 2px 20px}.eyebrow{font-size:12px;letter-spacing:.12em;color:var(--green);font-weight:800}
-h1{font-size:27px;line-height:1.25;margin:8px 0}.sub{color:var(--muted);font-size:14px;margin:0}
-.progress{display:flex;gap:6px;margin:18px 0 24px}.bar{height:5px;flex:1;background:#e7eeea;border-radius:8px}.bar.active{background:var(--green)}
-.step-label{font-size:12px;color:var(--green);font-weight:800;margin-bottom:5px}
-h2{font-size:21px;margin:0 0 8px}.desc{font-size:14px;color:var(--muted);margin:0 0 20px}
-.card{border:1px solid var(--line);border-radius:16px;padding:16px;margin:13px 0;background:#fff}
-.question{font-weight:700;font-size:15px;margin-bottom:12px}
-.options{display:grid;gap:8px}.option{display:flex;align-items:flex-start;gap:9px;border:1px solid var(--line);padding:11px 12px;border-radius:11px;font-size:14px;cursor:pointer}.option:has(input:checked){border-color:var(--green);background:var(--mint)}
-input{accent-color:var(--green);margin-top:4px}
-.field{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff;color:var(--ink)}
-button{border:0;border-radius:12px;padding:14px 18px;font:inherit;font-weight:750;cursor:pointer}
-.primary{background:var(--green);color:white;width:100%;margin-top:18px}.secondary{background:var(--mint);color:var(--green);width:100%;margin-top:10px}
-.note{background:var(--blue);border-radius:13px;padding:13px;font-size:13px;color:#36556a;margin:15px 0}
-.topic{font-size:12px;color:var(--green);font-weight:800;margin-bottom:5px}.learn h3{font-size:17px;margin:0 0 7px}.learn p{font-size:14px;color:#425b54;margin:0}
-ul{padding-left:20px;font-size:14px;color:#425b54}li{margin:6px 0}
-.hidden{display:none!important}.result{background:var(--mint);padding:17px;border-radius:14px;margin-top:16px}.score{font-size:30px;font-weight:850;color:var(--green)}
-footer{font-size:11px;color:#87958f;text-align:center;margin-top:30px}
-a{color:var(--green);font-weight:650}
-@media(min-width:600px){body{padding:24px 0}.wrap{border-radius:22px;min-height:calc(100vh - 48px);box-shadow:0 8px 35px #183b2a10}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;line-height:1.55}
+.wrap{max-width:600px;margin:auto;min-height:100vh;background:var(--paper);padding:22px 18px 40px}header{padding:10px 2px 20px}.eyebrow{font-size:12px;letter-spacing:.12em;color:var(--green);font-weight:800}h1{font-size:27px;line-height:1.25;margin:8px 0}.sub{color:var(--muted);font-size:14px;margin:0}.progress{display:flex;gap:6px;margin:18px 0 24px}.bar{height:5px;flex:1;background:#e7eeea;border-radius:8px}.bar.active{background:var(--green)}.step-label{font-size:12px;color:var(--green);font-weight:800;margin-bottom:5px}h2{font-size:21px;margin:0 0 8px}.desc{font-size:14px;color:var(--muted);margin:0 0 20px}.card{border:1px solid var(--line);border-radius:16px;padding:16px;margin:13px 0;background:#fff}.question{font-weight:700;font-size:15px;margin-bottom:12px}.options{display:grid;gap:8px}.option{display:flex;align-items:flex-start;gap:9px;border:1px solid var(--line);padding:11px 12px;border-radius:11px;font-size:14px;cursor:pointer}.option:has(input:checked){border-color:var(--green);background:var(--mint)}input{accent-color:var(--green);margin-top:4px}.field{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff;color:var(--ink)}button{border:0;border-radius:12px;padding:14px 18px;font:inherit;font-weight:750;cursor:pointer}.primary{background:var(--green);color:white;width:100%;margin-top:18px}.secondary{background:var(--mint);color:var(--green);width:100%;margin-top:10px}.note{background:var(--blue);border-radius:13px;padding:13px;font-size:13px;color:#36556a;margin:15px 0}.topic{font-size:12px;color:var(--green);font-weight:800;margin-bottom:5px}.learn h3{font-size:17px;margin:0 0 7px}.learn p{font-size:14px;color:#425b54;margin:0}ul{padding-left:20px;font-size:14px;color:#425b54}li{margin:6px 0}.hidden{display:none!important}.result{padding:17px;border-radius:14px;margin-top:16px}.score{font-size:30px;font-weight:850}.result.red{background:#fff0ef;border:1px solid #f3c7c3;color:#8e302b}.result.yellow{background:#fff8df;border:1px solid #f0dfa0;color:#765b08}.result.green{background:#eaf6ee;border:1px solid #bfe0c9;color:#24633c}.result p{margin:6px 0 0}.feedback{font-size:13px;margin-top:10px;color:#526a62}.correct{color:#246b57;font-weight:700}.wrong{color:#a33a34;font-weight:700}footer{font-size:11px;color:#87958f;text-align:center;margin-top:30px}a{color:var(--green);font-weight:650}.sources{font-size:12px;color:#647873;line-height:1.8;margin-top:20px}.sources a{font-weight:500}@media(min-width:600px){body{padding:24px 0}.wrap{border-radius:22px;min-height:calc(100vh - 48px);box-shadow:0 8px 35px #183b2a10}}
 </style>
 </head>
 <body>
@@ -41,76 +22,36 @@ a{color:var(--green);font-weight:650}
 </header>
 
 <section id="step1">
- <div class="step-label">STEP 01 · 사전 설문</div>
- <h2>평소 수질에 대해 어떻게 생각하나요?</h2>
- <p class="desc">현재 알고 있는 내용과 평소 물 이용 습관을 확인하는 설문입니다. 정답은 없으며, 응답은 학습 방향을 정하는 데 활용합니다.</p>
- <div class="card">
-  <div class="question">1. 수돗물이나 식수의 안전 정보를 평소 확인하나요?</div>
-  <div class="options">
-   <label class="option"><input type="radio" name="s1" value="자주 확인한다"> 자주 확인한다</label>
-   <label class="option"><input type="radio" name="s1" value="가끔 확인한다"> 가끔 확인한다</label>
-   <label class="option"><input type="radio" name="s1" value="거의 확인하지 않는다"> 거의 확인하지 않는다</label>
-  </div>
- </div>
- <div class="card">
-  <div class="question">2. 수질 오염이 건강에 미치는 영향에 대해 얼마나 알고 있나요?</div>
-  <div class="options">
-   <label class="option"><input type="radio" name="s2" value="잘 알고 있다"> 잘 알고 있다</label>
-   <label class="option"><input type="radio" name="s2" value="일부 알고 있다"> 일부 알고 있다</label>
-   <label class="option"><input type="radio" name="s2" value="잘 모른다"> 잘 모른다</label>
-  </div>
- </div>
- <div class="card">
-  <div class="question">3. 다음 중 들어본 적 있는 수질 오염 요인은 무엇인가요? (복수 선택)</div>
-  <div class="options">
-   <label class="option"><input type="checkbox" name="s3" value="중금속"> 중금속</label>
-   <label class="option"><input type="checkbox" name="s3" value="병원성 미생물"> 병원성 미생물</label>
-   <label class="option"><input type="checkbox" name="s3" value="농약·화학물질"> 농약·화학물질</label>
-   <label class="option"><input type="checkbox" name="s3" value="잘 모르겠다"> 잘 모르겠다</label>
-  </div>
- </div>
- <div class="card">
-  <div class="question">4. 수질 및 식수 안전에 관해 가장 궁금한 내용은 무엇인가요?</div>
-  <textarea id="curiosity" class="field" rows="3" placeholder="예: 물속 중금속이 몸에 어떤 영향을 주는지"></textarea>
- </div>
- <button class="primary" onclick="toEducation()">설문 제출하고 교육 보기</button>
+ <div class="step-label">STEP 01 · 사전 지식 확인</div>
+ <h2>수질 오염에 대해 얼마나 알고 있나요?</h2>
+ <p class="desc">현재 알고 있는 내용을 확인하는 6문항입니다. 정답을 선택하면 점수에 따라 학습 수준을 안내합니다.</p>
+ <div id="surveyQuestions"></div>
+ <button class="primary" onclick="gradeSurvey()">사전 지식 확인하기</button>
+ <div id="surveyResult" class="result hidden" aria-live="polite"></div>
+ <button class="primary hidden" id="toEducationButton" onclick="toEducation()">교육 자료 보기</button>
 </section>
 
 <section id="step2" class="hidden">
  <div class="step-label">STEP 02 · 핵심 교육</div>
  <h2>수질 오염과 건강의 관계</h2>
- <p class="desc">대표적인 오염 요인과 인체에 미칠 수 있는 영향을 간단히 알아봅니다.</p>
- <article class="card learn">
-  <div class="topic">01 · 중금속</div><h3>몸에 축적될 수 있는 물질</h3>
-  <p>납, 수은, 카드뮴 등 일부 중금속은 노출량과 기간, 물질의 종류에 따라 신경계·신장 등 건강에 해를 줄 수 있습니다. 특히 반복적이거나 장기간 노출되는 상황을 주의해야 합니다.</p>
- </article>
- <article class="card learn">
-  <div class="topic">02 · 병원성 미생물</div><h3>감염성 질환을 일으킬 수 있는 요인</h3>
-  <p>물에 병원성 세균, 바이러스, 원생동물 등이 섞이면 설사나 구토 등 위장관 질환을 일으킬 수 있습니다. 안전한 식수 공급과 적절한 정수·소독이 중요한 이유입니다.</p>
- </article>
- <article class="card learn">
-  <div class="topic">03 · 농약 및 기타 화학물질</div><h3>물질마다 위험성과 영향이 다름</h3>
-  <p>농업·산업 활동 등에서 유래한 화학물질이 수계로 유입될 수 있습니다. 건강 영향은 물질의 종류, 농도, 노출 경로와 기간에 따라 달라지므로 하나의 기준으로 모두 판단할 수 없습니다.</p>
- </article>
- <div class="note"><strong>꼭 기억하세요.</strong> 물이 맑고 냄새가 없다고 해서 반드시 안전한 것은 아닙니다. 반대로 외관만으로 오염 여부를 판단할 수도 없습니다. 식수 안전은 공인된 검사 결과와 관리 정보를 확인해야 합니다.</div>
- <article class="card learn">
-  <div class="topic">04 · 생활 속 확인 방법</div><h3>안전한 물 이용을 위한 습관</h3>
-  <ul>
-   <li>수돗물 수질은 지자체나 공식 수질 정보에서 확인하기</li>
-   <li>정수기와 물 저장 용기는 안내된 주기에 맞춰 관리하기</li>
-   <li>오염이 의심되는 물은 임의로 마시거나 안전하다고 판단하지 않기</li>
-   <li>이상 상황은 학교·시설 관리자 또는 관할 기관에 알리기</li>
-  </ul>
- </article>
+ <p class="desc">대표적인 오염 요인과 인체에 미칠 수 있는 영향을 알아봅니다.</p>
+ <article class="card learn"><div class="topic">01 · 중금속과 수돗물</div><h3>오래된 배관에서도 오염이 발생할 수 있음</h3><p>하천이나 지하수의 원수가 깨끗하더라도 납을 포함한 수도관, 납땜, 수도꼭지 등의 배관 자재가 부식되면 납이 물에 녹아 나올 수 있습니다. 따라서 수돗물의 안전은 원수뿐 아니라 물이 이동하는 배관과 건물 내부 설비도 함께 살펴야 합니다.</p></article>
+ <article class="card learn"><div class="topic">02 · 농업 활동과 질산염</div><h3>비료 성분이 지하수로 이동할 수 있음</h3><p>농경지에 사용한 질소 비료의 성분은 빗물이나 지표수의 이동을 통해 지하수로 유입될 수 있습니다. 대표적인 오염물질인 질산염은 농업 활동 외에도 오수·분뇨 등에서 유래할 수 있어 수질 검사를 통해 확인해야 합니다.</p></article>
+ <article class="card learn"><div class="topic">03 · 화학물질 오염 시 주의</div><h3>끓이는 것만으로 모든 오염물질이 제거되지는 않음</h3><p>물을 끓이면 많은 병원성 미생물을 줄이는 데 도움이 되지만, 납이나 질산염과 같은 화학물질은 끓인다고 제거되지 않습니다. 화학물질 오염이 의심되거나 당국에서 음용 금지를 안내한 경우에는 임의로 끓여 마시지 말고, 안내에 따라 안전성이 확인된 대체 식수를 이용해야 합니다.</p></article>
+ <article class="card learn"><div class="topic">04 · 페놀과 클로로페놀</div><h3>염소 소독 과정에서 냄새가 강해질 수 있음</h3><p>페놀이 포함된 물에 염소를 투입하면 클로로페놀류가 생성될 수 있습니다. 클로로페놀은 페놀보다 약 300~500배 강한 불쾌한 냄새를 일으킬 수 있어 수돗물의 맛과 냄새 문제로 이어집니다. 냄새만으로 안전 여부를 판단해서는 안 되며, 오염 여부는 검사와 공식 안내를 통해 확인해야 합니다.</p></article>
+ <article class="card learn"><div class="topic">05 · 메틸수은과 미나마타병</div><h3>오염된 먹이사슬을 통해 사람에게 전달될 수 있음</h3><p>일본의 미나마타병은 공장에서 배출된 메틸수은이 수생 생물에 축적되고, 오염된 어패류를 섭취한 사람들에게 신경계 피해를 일으킨 대표적인 환경오염 사례입니다. 물속 오염물질은 먹이사슬을 거쳐 사람에게 영향을 줄 수 있습니다.</p></article>
+ <article class="card learn"><div class="topic">06 · 국내 수질오염 사례</div><h3>1991년 낙동강 페놀 오염 사건</h3><p>1991년 구미공단의 공장에서 유출된 페놀이 낙동강으로 흘러들어 수돗물에서 악취가 발생하고 식수 공급에 큰 혼란을 일으켰습니다. 페놀과 염소의 반응으로 클로로페놀류가 생성되면서 냄새가 심해졌습니다. 이 사건은 산업 활동의 관리와 수질 감시가 중요하다는 점을 보여줍니다.</p></article>
+ <div class="note"><strong>꼭 기억하세요.</strong> 물이 맑고 냄새가 없다고 해서 반드시 안전한 것은 아닙니다. 반대로 냄새만으로 오염 물질이나 위험도를 정확히 판단할 수도 없습니다. 식수 안전은 공인된 검사 결과와 관계 기관의 안내를 확인해야 합니다.</div>
+ <article class="card learn"><div class="topic">07 · 생활 속 확인 방법</div><h3>안전한 물 이용을 위한 습관</h3><ul><li>수돗물 수질은 지자체나 공식 수질 정보에서 확인하기</li><li>정수기와 물 저장 용기는 안내된 주기에 맞춰 관리하기</li><li>오염이 의심되는 물은 임의로 마시거나 끓여서 해결하려 하지 않기</li><li>이상 상황은 학교·시설 관리자 또는 관할 기관에 알리고 공식 안내 따르기</li></ul></article>
  <div class="note">더 알아보기: <a href="https://www.waternow.go.kr/" target="_blank" rel="noopener">국가상수도정보시스템</a>에서 수돗물 관련 정보를 확인할 수 있습니다.</div>
  <button class="primary" onclick="toQuiz()">교육 내용 확인하고 퀴즈 풀기</button>
- <button class="secondary" onclick="backToSurvey()">설문 다시 보기</button>
+ <button class="secondary" onclick="show(1)">사전 지식 확인 결과 보기</button>
 </section>
 
 <section id="step3" class="hidden">
  <div class="step-label">STEP 03 · 학습 확인 퀴즈</div>
  <h2>배운 내용을 확인해 볼까요?</h2>
- <p class="desc">교육에서 다룬 내용을 바탕으로 풀어보세요. 제출하면 점수와 해설을 확인할 수 있습니다.</p>
+ <p class="desc">교육 자료를 바탕으로 6문제를 풀어보세요. 제출하면 점수와 문항별 해설을 확인할 수 있습니다.</p>
  <div id="quiz"></div>
  <button class="primary" onclick="gradeQuiz()">퀴즈 제출하기</button>
  <div id="quizResult" class="result hidden" aria-live="polite"></div>
@@ -118,110 +59,52 @@ a{color:var(--green);font-weight:650}
  <div id="submitStatus" class="note hidden" aria-live="polite"></div>
  <button class="secondary" onclick="restart()">처음부터 다시 하기</button>
 </section>
-<footer>수질·건강 교육 프로젝트 시안 · 실제 수질 검사 또는 건강 진단을 대신하지 않습니다.</footer>
+<div class="sources"><strong>교육 자료 참고 출처</strong><br>
+<a href="https://www.epa.gov/ground-water-and-drinking-water/basic-information-about-lead-drinking-water" target="_blank" rel="noopener">미국 EPA · 먹는 물의 납 오염</a><br>
+<a href="https://www.cdc.gov/drinking-water/causes/chemicals-that-can-contaminate-tap-water.html" target="_blank" rel="noopener">미국 CDC · 수돗물을 오염시킬 수 있는 화학물질</a><br>
+<a href="https://www.water.or.kr/kor/menu/sub.do?menuId=16_183_" target="_blank" rel="noopener">MyWater · 수질오염물질 정보</a><br>
+<a href="https://www.archives.go.kr/next/newsearch/listSubjectDescription.do?id=006961&pageFlag=&sitePage=" target="_blank" rel="noopener">국가기록원 · 낙동강 페놀유출사건</a><br>
+<a href="https://nimd.env.go.jp/archives/english/faq/" target="_blank" rel="noopener">일본 국립미나마타병종합연구센터 · 미나마타병의 원인</a>
+</div>
+<footer>수질·건강 교육 프로젝트 · 실제 수질 검사 또는 건강 진단을 대신하지 않습니다.</footer>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-// 1) Supabase 프로젝트 생성 후 아래 두 값을 입력하세요.
-// Project URL과 anon/publishable key는 브라우저에 공개해도 되지만,
-// service_role 키는 절대 여기에 넣으면 안 됩니다.
-const SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
-const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
+// 브라우저에 공개 가능한 Project URL과 Publishable(anon) key만 사용합니다.
+// service_role 또는 secret key는 절대 입력하지 마세요.
+const SUPABASE_URL = "https://mhhdnqdlpjbgittezmds.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_U_uEIEFGKgeJuUouJ9Kbuw_o4Mpcz1d";
 let db = null;
-const configured = SUPABASE_URL.startsWith("https://") &&
-  !SUPABASE_URL.includes("YOUR_") && !SUPABASE_ANON_KEY.includes("YOUR_");
-if (configured && window.supabase) {
-  db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-  document.getElementById("connectionNotice").textContent =
-    "응답 제출 기능이 연결되어 있습니다. 설문과 퀴즈를 마친 뒤 결과를 제출해 주세요.";
-} else {
-  document.getElementById("connectionNotice").textContent =
-    "현재 미연결 시안입니다. Supabase 설정 후 실제 응답을 저장할 수 있습니다.";
-}
+const configured = SUPABASE_URL.startsWith("https://") && !SUPABASE_URL.includes("YOUR_") && !SUPABASE_ANON_KEY.includes("YOUR_");
+if(configured && window.supabase){db=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);document.getElementById("connectionNotice").textContent="응답 제출 기능이 연결되어 있습니다. 세 단계를 마친 뒤 결과를 제출해 주세요.";}else{document.getElementById("connectionNotice").textContent="현재 데이터베이스에 연결되지 않았습니다. 인터넷 연결과 Supabase 설정을 확인해 주세요.";}
 
-const qs=[
- {q:"1. 일부 중금속에 장기간 노출되면 건강에 영향을 줄 수 있다.",a:["맞다","아니다"],c:0,e:"일부 중금속은 노출량과 기간에 따라 신경계나 신장 등에 영향을 줄 수 있습니다."},
- {q:"2. 물이 맑고 냄새가 나지 않으면 마셔도 안전하다고 확신할 수 있다.",a:["맞다","아니다"],c:1,e:"외관이나 냄새만으로 모든 오염 물질의 존재 여부를 확인할 수 없습니다."},
- {q:"3. 병원성 미생물이 오염된 물을 통해 전파되면 어떤 문제가 발생할 수 있나요?",a:["위장관 감염","시력 향상","골격 성장 촉진"],c:0,e:"일부 병원성 미생물은 설사나 구토 등을 동반하는 위장관 감염을 일으킬 수 있습니다."},
- {q:"4. 수질 안전을 확인할 때 가장 신뢰할 수 있는 방법은 무엇인가요?",a:["물의 색깔만 관찰하기","냄새를 맡아보기","공식 검사 및 수질 관리 정보 확인하기"],c:2,e:"수질은 눈이나 냄새만으로 판단하기 어려우므로 공인된 검사와 관리 정보를 확인해야 합니다."}
+const surveyQs=[
+ {q:"1. 수돗물에 납이 섞일 수 있는 원인으로 알맞은 것은?",a:["오래된 배관이나 수도꼭지의 납 성분이 녹아 나오는 것","염소가 납으로 변하는 것","수증기가 납으로 바뀌는 것","물속 산소가 납을 만드는 것"],c:0,e:"납을 포함한 수도관·납땜·수도꼭지 등이 부식되면 납이 물에 녹아 나올 수 있습니다."},
+ {q:"2. 농경지에 사용한 비료 성분이 지하수로 이동할 때 대표적으로 문제가 되는 물질은?",a:["메틸수은","질산염","클로로페놀","납"],c:1,e:"질소 비료의 성분은 빗물 등에 씻겨 지하수로 유입될 수 있으며 질산염이 대표적인 오염물질입니다."},
+ {q:"3. 납이나 질산염과 같은 화학물질이 물에 섞였을 때 끓이면 모두 제거될까요?",a:["네, 모든 화학물질이 제거된다","아니요, 끓이는 것만으로 제거되지 않는다","색이 없어지면 제거된다","오래 끓이면 반드시 안전해진다"],c:1,e:"끓이는 것은 일부 병원성 미생물을 줄이는 데 도움이 되지만 납·질산염 같은 화학물질을 제거하지 못합니다."},
+ {q:"4. 페놀이 수도용 원수에 들어가 소독에 쓰이는 염소와 반응하면 강한 불쾌한 냄새를 내는 물질이 생성될 수 있다. 이 물질은?",a:["클로로페놀","메틸수은","카드뮴","납"],c:0,e:"페놀과 염소가 반응하면 클로로페놀류가 생성될 수 있으며, 페놀보다 훨씬 강한 불쾌한 냄새를 일으킬 수 있습니다."},
+ {q:"5. 메틸수은에 오염된 어패류를 섭취하여 발생한 대표적인 질병은?",a:["뎅기열","미나마타병","이타이-이타이병","링고병"],c:1,e:"미나마타병은 메틸수은에 오염된 어패류를 섭취한 사람들에게 발생한 대표적인 환경오염 질환입니다."},
+ {q:"6. 1991년 낙동강 페놀 오염 사건과 관련된 설명으로 옳지 않은 것은?",a:["구미공단에서 유출된 페놀이 낙동강으로 흘러들었다.","수돗물에서 불쾌한 냄새가 발생해 식수 공급에 혼란이 생겼다.","페놀과 염소의 반응으로 클로로페놀류가 생성될 수 있다.","클로로페놀은 냄새만 유발할 뿐 인체에 영향을 주지 않는다."],c:3,e:"클로로페놀류가 생성되는 상황을 냄새 문제로만 단정하거나 인체 영향이 전혀 없다고 말할 수는 없습니다. 오염 여부와 위험성은 물질의 종류와 농도 등을 검사해 판단해야 합니다."}
 ];
-const quiz=document.getElementById('quiz');
-qs.forEach((q,i)=>{let d=document.createElement('div');d.className='card';d.innerHTML='<div class="question">'+q.q+'</div><div class="options">'+q.a.map((a,j)=>'<label class="option"><input type="radio" name="q'+i+'" value="'+j+'"> '+a+'</label>').join('')+'</div><div class="feedback hidden" id="f'+i+'" style="font-size:13px;margin-top:10px;color:#526a62"></div>';quiz.appendChild(d)});
-let latestScore = null;
-let submitted = false;
-function show(n){[1,2,3].forEach(i=>document.getElementById('step'+i).classList.toggle('hidden',i!==n));[1,2,3].forEach(i=>document.getElementById('p'+i).classList.toggle('active',i<=n));window.scrollTo({top:0,behavior:'smooth'})}
-function toEducation(){if(!document.querySelector('input[name=s1]:checked')||!document.querySelector('input[name=s2]:checked')){alert('1번과 2번 문항에 응답해 주세요.');return}show(2)}
-function backToSurvey(){show(1)}
-function toQuiz(){show(3)}
-function gradeQuiz(){
- let score=0,missing=false,answers=[];
- qs.forEach((q,i)=>{let a=document.querySelector('input[name=q'+i+']:checked');if(!a)missing=true;else {answers.push(+a.value);if(+a.value===q.c)score++}});
- if(missing){alert('모든 문항에 답한 뒤 제출해 주세요.');return}
- qs.forEach((q,i)=>{let f=document.getElementById('f'+i);f.classList.remove('hidden');f.textContent=(answers[i]===q.c?'정답 · ':'오답 · ')+q.e});
- latestScore = score;
- submitted = false;
- const r=document.getElementById('quizResult');r.classList.remove('hidden');
- r.innerHTML='<div class="topic">학습 결과</div><div class="score">'+score+' / '+qs.length+'점</div><p>'+ (score===4?'모든 문항을 맞혔습니다. 핵심 내용을 잘 이해했어요.':score>=2?'기본 내용을 이해하고 있습니다. 틀린 문항의 해설을 다시 확인해 보세요.':'교육 내용을 한 번 더 읽고 해설을 확인해 보세요.')+'</p><p style="font-size:12px;color:#526a62">이 점수는 교육 내용에 대한 정답률이며, 실제 건강 상태나 거주 지역의 수질 안전도를 나타내지 않습니다.</p>';
- const send = document.getElementById("sendButton");
- send.disabled = !db;
- document.getElementById("submitStatus").classList.add("hidden");
- r.scrollIntoView({behavior:'smooth',block:'nearest'});
-}
-function collectResponse(){
- const checked = name => document.querySelector('input[name="'+name+'"]:checked')?.value || null;
- const selected = [...document.querySelectorAll('input[name="s3"]:checked')].map(x=>x.value);
- const answers = qs.map((q,i)=>Number(document.querySelector('input[name="q'+i+'"]:checked').value));
- return {
-   survey: {
-     water_info_check_frequency: checked("s1"),
-     perceived_knowledge: checked("s2"),
-     known_pollutants: selected,
-     question_or_comment: document.getElementById("curiosity").value.trim() || null
-   },
-   quiz: {
-     answers: answers,
-     score: latestScore,
-     total: qs.length,
-     correct: qs.map(q=>q.c)
-   },
-   submitted_at: new Date().toISOString()
- };
-}
-async function submitResponse(){
- const status = document.getElementById("submitStatus");
- const button = document.getElementById("sendButton");
- if(!db){alert("아직 데이터베이스가 연결되지 않았습니다.");return}
- if(latestScore === null){alert("먼저 퀴즈를 제출해 주세요.");return}
- if(submitted){alert("이미 제출한 결과입니다.");return}
- button.disabled = true;
- button.textContent = "제출 중...";
- try{
-   const payload = collectResponse();
-   const {error} = await db.from("water_health_responses").insert(payload);
-   if(error) throw error;
-   submitted = true;
-   status.textContent = "제출이 완료되었습니다. 응답은 관리자 페이지에서 확인할 수 있습니다.";
-   status.classList.remove("hidden");
-   button.textContent = "제출 완료";
- }catch(err){
-   console.error(err);
-   status.textContent = "제출에 실패했습니다. 인터넷 연결이나 데이터베이스 설정을 확인한 뒤 다시 시도해 주세요.";
-   status.classList.remove("hidden");
-   button.disabled = false;
-   button.textContent = "결과 제출하기";
- }
-}
-function restart(){
- if(submitted && !confirm("이미 제출한 결과는 데이터베이스에 저장되어 있습니다. 새 응답을 작성할까요?")) return;
- document.querySelectorAll('input').forEach(x=>{if(x.type==='radio'||x.type==='checkbox')x.checked=false});
- document.getElementById('curiosity').value='';
- document.querySelectorAll('.feedback').forEach(x=>x.classList.add('hidden'));
- document.getElementById('quizResult').classList.add('hidden');
- document.getElementById('submitStatus').classList.add('hidden');
- document.getElementById('sendButton').disabled = true;
- document.getElementById('sendButton').textContent = "결과 제출하기";
- latestScore=null; submitted=false; show(1);
-}
+const quizQs=[
+ {q:"Q. 하천이나 지하수가 오염되지 않았더라도 가정에서 쓰는 수돗물에 납이 섞일 수 있는 경로는?",a:["소독에 쓰이는 염소가 물속 성분과 반응해 납으로 변해서 섞인다.","하수처리시설에서 처리된 물이 수돗물 관으로 직접 흘러들어 섞인다.","오래된 수도관이나 건물 내부 배관의 금속 성분이 물속으로 녹아 나온다.","침전지 바닥에 가라앉은 찌꺼기가 다시 떠올라서 수돗물에 섞인다."],c:2,e:"납을 포함한 오래된 수도관·배관 자재가 부식되면 납이 물에 녹아 나올 수 있습니다."},
+ {q:"Q. 농경기에 사용한 비료 성분이 빗물에 씻겨 지하수로 유입될 수 있다. 이때 대표적으로 문제가 되는 오염물질은 무엇일까?",a:["납","질산염","병원성 미생물","유기물"],c:1,e:"비료에 포함된 질소 성분이 지하수로 이동하면 질산염 오염으로 이어질 수 있습니다."},
+ {q:"Q. 먹는 물에서 중금속이나 질산염 같은 화학물질 오염이 의심될 때 해야 하는 가장 적절한 행동은 무엇일까?",a:["물을 그대로 오래 방치한다.","물을 냉장 보관한다.","물을 끓여 마신다.","안전성이 확인된 대체 식수를 이용하고 관계 기관의 안내를 따른다."],c:3,e:"납이나 질산염 같은 화학물질은 끓인다고 제거되지 않습니다. 오염이 의심되면 임의로 마시지 말고 안전한 대체 식수와 공식 안내를 따라야 합니다."},
+ {q:"Q. 페놀이 수도용 원수에 들어가 소독에 쓰이는 염소와 반응하면 강한 불쾌한 냄새를 내는 물질인 ○○가 형성될 수 있다. ○○는 무엇인가?",a:["클로로페놀","메틸수은","카드뮴","납"],c:0,e:"페놀과 염소가 반응하면 클로로페놀류가 생성될 수 있습니다. 이 물질은 매우 강한 불쾌한 냄새를 일으킬 수 있습니다."},
+ {q:"Q. 일본 화학공장에서 배출된 메틸수은에 오염된 하천의 어패류를 섭취하여 발생한 질병의 이름은?",a:["뎅기열","미나마타병","이타이-이타이병","링고병"],c:1,e:"미나마타병은 메틸수은에 오염된 어패류를 섭취하면서 발생한 대표적인 공해병입니다."},
+ {q:"Q. 다음 중 1991년 구미공단 페놀 유출 사건 및 페놀류와 관련된 설명으로 옳지 않은 것은?",a:["하천으로 유입된 페놀로 인해 경상도 일대의 수돗물 공급에 문제가 발생했다.","오염된 식수를 마신 시민들에게서 복통, 구토, 설사 등의 증상이 보고되었다.","페놀이 소독용 염소와 반응하면 불쾌한 냄새가 강한 클로로페놀류가 형성될 수 있다.","클로로페놀은 냄새만 유발할 뿐 인체에 영향을 주지 않는다고 단정할 수 있다."],c:3,e:"클로로페놀류의 영향을 냄새만으로 한정할 수 없습니다. 오염 물질의 건강 영향은 물질과 노출 수준에 따라 평가해야 합니다."}
+];
+function renderQuestions(target,items,prefix){const root=document.getElementById(target);items.forEach((q,i)=>{const card=document.createElement('div');card.className='card';const title=document.createElement('div');title.className='question';title.textContent=q.q;const opts=document.createElement('div');opts.className='options';q.a.forEach((a,j)=>{const label=document.createElement('label');label.className='option';const input=document.createElement('input');input.type='radio';input.name=prefix+i;input.value=j;label.append(input,document.createTextNode(a));opts.append(label);});card.append(title,opts);root.append(card);});}
+renderQuestions('surveyQuestions',surveyQs,'s');renderQuestions('quiz',quizQs,'q');
+let surveyScore=null,surveyAnswers=null,latestScore=null,quizAnswers=null,submitted=false;
+function show(n){[1,2,3].forEach(i=>document.getElementById('step'+i).classList.toggle('hidden',i!==n));[1,2,3].forEach(i=>document.getElementById('p'+i).classList.toggle('active',i<=n));window.scrollTo({top:0,behavior:'smooth'});}
+function gradeSurvey(){const answers=[];for(let i=0;i<surveyQs.length;i++){const a=document.querySelector('input[name="s'+i+'"]:checked');if(!a){alert('사전 지식 확인의 6문항에 모두 답해 주세요.');return;}answers.push(Number(a.value));}surveyAnswers=answers;surveyScore=answers.filter((v,i)=>v===surveyQs[i].c).length;const el=document.getElementById('surveyResult');el.className='result '+(surveyScore<=1?'red':surveyScore<=4?'yellow':'green');let title,msg;if(surveyScore<=1){title='기초부터 차근차근';msg='아직 낯선 내용이 많을 수 있어요. 교육 자료를 읽으며 하나씩 알아가면 됩니다.';}else if(surveyScore<=4){title='핵심 내용을 알아가는 중';msg='이미 알고 있는 내용이 있어요. 교육 자료에서 헷갈렸던 부분을 확인해 보세요.';}else{title='핵심 내용을 잘 알고 있어요';msg='수질 오염과 건강에 관한 기본 개념을 잘 이해하고 있네요. 교육 자료에서 더 자세한 내용을 확인해 보세요.';}el.innerHTML='<div class="topic">사전 지식 확인 결과</div><div class="score">'+surveyScore+' / 6점</div><strong>'+title+'</strong><p>'+msg+'</p><p style="font-size:12px">이 결과는 현재 문항의 정답 수를 나타내며, 개인의 건강 상태나 실제 수질 안전도를 평가하는 것은 아닙니다.</p>';el.classList.remove('hidden');document.getElementById('toEducationButton').classList.remove('hidden');el.scrollIntoView({behavior:'smooth',block:'nearest'});}
+function toEducation(){if(surveyScore===null){alert('먼저 사전 지식 확인을 완료해 주세요.');return;}show(2);}
+function toQuiz(){show(3);}
+function gradeQuiz(){const answers=[];for(let i=0;i<quizQs.length;i++){const a=document.querySelector('input[name="q'+i+'"]:checked');if(!a){alert('퀴즈 6문항에 모두 답한 뒤 제출해 주세요.');return;}answers.push(Number(a.value));}quizAnswers=answers;latestScore=answers.filter((v,i)=>v===quizQs[i].c).length;quizQs.forEach((q,i)=>{let card=document.querySelector('input[name="q'+i+'"]').closest('.card');let old=card.querySelector('.feedback');if(old)old.remove();const fb=document.createElement('div');fb.className='feedback';fb.innerHTML='<span class="'+(answers[i]===q.c?'correct':'wrong')+'">'+(answers[i]===q.c?'정답':'오답')+'</span> · '+q.e;card.append(fb);});const r=document.getElementById('quizResult');r.className='result '+(latestScore<=1?'red':latestScore<=4?'yellow':'green');let title=latestScore<=1?'다시 살펴보면 더 잘 이해할 수 있어요':latestScore<=4?'핵심 내용을 잘 확인했어요':'아주 잘 이해했어요';r.innerHTML='<div class="topic">최종 퀴즈 결과</div><div class="score">'+latestScore+' / 6점</div><strong>'+title+'</strong><p>문항별 해설을 읽고 헷갈렸던 내용을 다시 확인해 보세요.</p><p style="font-size:12px">이 점수는 교육 내용에 대한 정답 수이며, 실제 건강 상태나 거주 지역의 수질 안전도를 나타내지 않습니다.</p>';r.classList.remove('hidden');const send=document.getElementById('sendButton');send.disabled=!db;document.getElementById('submitStatus').classList.add('hidden');r.scrollIntoView({behavior:'smooth',block:'nearest'});}
+function collectResponse(){const level=surveyScore<=1?'기초부터 차근차근':surveyScore<=4?'핵심 내용을 알아가는 중':'핵심 내용을 잘 알고 있어요';return{survey:{perceived_knowledge:level+' ('+surveyScore+'/6)',answers:surveyAnswers,score:surveyScore,total:surveyQs.length,correct:surveyQs.map(q=>q.c)},quiz:{answers:quizAnswers,score:latestScore,total:quizQs.length,correct:quizQs.map(q=>q.c)},submitted_at:new Date().toISOString()};}
+async function submitResponse(){const status=document.getElementById('submitStatus'),button=document.getElementById('sendButton');if(!db){alert('데이터베이스 연결을 확인해 주세요.');return;}if(surveyScore===null||latestScore===null){alert('사전 지식 확인과 퀴즈를 모두 완료해 주세요.');return;}if(submitted){alert('이미 제출한 결과입니다.');return;}button.disabled=true;button.textContent='제출 중...';try{const payload=collectResponse();const{error}=await db.from('water_health_responses').insert(payload);if(error)throw error;submitted=true;status.textContent='제출이 완료되었습니다. 사전 지식 점수와 퀴즈 결과를 관리자 페이지에서 확인할 수 있습니다.';status.classList.remove('hidden');button.textContent='제출 완료';}catch(err){console.error(err);status.textContent='제출에 실패했습니다. 인터넷 연결이나 데이터베이스 설정을 확인한 뒤 다시 시도해 주세요.';status.classList.remove('hidden');button.disabled=false;button.textContent='결과 제출하기';}}
+function restart(){if(submitted&&!confirm('이미 제출한 결과는 데이터베이스에 저장되어 있습니다. 새 응답을 작성할까요?'))return;document.querySelectorAll('input[type="radio"]').forEach(x=>x.checked=false);document.querySelectorAll('.feedback').forEach(x=>x.remove());document.getElementById('surveyResult').classList.add('hidden');document.getElementById('toEducationButton').classList.add('hidden');document.getElementById('quizResult').classList.add('hidden');document.getElementById('submitStatus').classList.add('hidden');document.getElementById('sendButton').disabled=true;document.getElementById('sendButton').textContent='결과 제출하기';surveyScore=null;surveyAnswers=null;latestScore=null;quizAnswers=null;submitted=false;show(1);}
 </script>
 </body>
 </html>
