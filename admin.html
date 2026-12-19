@@ -33,7 +33,6 @@ main{
 }
 h1{margin:0 0 6px;font-size:25px}
 h2{font-size:19px;margin:0 0 14px}
-h3{font-size:16px;margin:18px 0 8px}
 .muted{color:var(--muted);font-size:14px}
 .card{
   border:1px solid var(--line);
@@ -129,18 +128,12 @@ th{background:var(--mint)}
   <h2>관리자 로그인</h2>
 
   <label>이메일</label>
-  <input
-    id="email"
-    type="email"
-    autocomplete="username"
-    placeholder="관리자 이메일">
+  <input id="email" type="email"
+    autocomplete="username" placeholder="관리자 이메일">
 
   <label>비밀번호</label>
-  <input
-    id="password"
-    type="password"
-    autocomplete="current-password"
-    placeholder="비밀번호">
+  <input id="password" type="password"
+    autocomplete="current-password" placeholder="비밀번호">
 
   <button onclick="login()">로그인</button>
 
@@ -215,74 +208,124 @@ const db = configured
 
 let allRows = [];
 
-// 사전 설문 문항과 선택지
+// 학생용과 동일한 사전 설문 6문항
+// 사전 설문은 점수화하지 않음
+
 const preQuestions = [
   {
-    q:"물이 맑고 냄새가 나지 않는다면 오염 물질이 없다고 판단할 수 있다.",
-    a:["맞다","아니다"]
-  },
-  {
-    q:"납, 수은과 같은 일부 중금속은 인체 건강에 영향을 줄 수 있다.",
-    a:["맞다","아니다"]
-  },
-  {
-    q:"병원성 미생물에 오염된 물을 마시면 어떤 문제가 발생할 수 있는가?",
-    a:["위장관 감염","시력 향상","골격 성장 촉진"]
-  },
-  {
-    q:"농경지에서 사용한 비료 성분이 물에 유입될 때 대표적으로 문제가 될 수 있는 물질은?",
-    a:["산소","질산염","헬륨"]
-  },
-  {
-    q:"오래된 건물의 수도관이나 내부 배관은 식수에 금속 성분이 섞이는 원인이 될 수 있다.",
-    a:["맞다","아니다"]
-  },
-  {
-    q:"식수 오염이 의심될 때 가장 적절한 행동은?",
+    q:"평소 수질 오염에 대해 얼마나 관심을 가지고 있나요?",
     a:[
-      "냄새만 확인하고 마신다",
-      "끓이면 모든 화학물질이 제거된다고 생각한다",
-      "안전성이 확인된 대체 식수를 이용한다"
+      "매우 관심이 많다.",
+      "어느 정도 관심이 있다.",
+      "보통이다.",
+      "별로 관심이 없다.",
+      "전혀 관심이 없다."
+    ]
+  },
+  {
+    q:"수질 오염이 사람의 건강에 미칠 수 있는 영향에 대해 얼마나 알고 있나요?",
+    a:[
+      "구체적인 오염물질과 건강 영향을 잘 알고 있다.",
+      "대표적인 건강 영향 몇 가지를 알고 있다.",
+      "수질 오염이 건강에 해로울 수 있다는 정도만 알고 있다.",
+      "관련 정보를 접한 적은 있지만, 잘 알지 못한다.",
+      "관련 정보를 접해본 적이 없다."
+    ]
+  },
+  {
+    q:"일상생활에서 사용하는 수돗물이나 식수의 안전성에 대해 얼마나 신뢰하나요?",
+    a:[
+      "매우 신뢰한다.",
+      "대체로 신뢰한다.",
+      "보통이다.",
+      "다소 불안하게 생각한다.",
+      "매우 불안하게 생각한다."
+    ]
+  },
+  {
+    q:"한국에서 수질오염으로 인한 질병이 일어난 사례에 대해 얼마나 알고 있나요?",
+    a:[
+      "발생 원인과 건강 피해까지 구체적으로 알고 있다.",
+      "사건 내용이나 이름 정도는 들어본 적이 있다.",
+      "어디선가 본 적은 있지만 정확히는 모르겠다.",
+      "이름만 들어보았고 내용은 전혀 모른다.",
+      "전혀 들어본 적이 없다."
+    ]
+  },
+  {
+    q:"수질오염 물질이 식수 외에 농작물이나 어패류 등을 통해 인체에 들어올 수 있다는 사실을 얼마나 알고 있나요?",
+    a:[
+      "먹이사슬 축적 과정까지 구체적으로 알고 있다.",
+      "음식물을 통해서도 유입될 수 있다는 점을 알고 있다.",
+      "들은 적은 있지만 정확히는 잘 모른다.",
+      "직접 마시는 물만 위험하다고 생각했다.",
+      "전혀 몰랐다."
+    ]
+  },
+  {
+    q:"일상 속에서 수질오염으로 인한 건강 피해를 줄이기 위한 예방 수칙(관계 기관 안내에 따른 적절한 조치, 적정 세제 사용 등)을 얼마나 실천하고 있나요?",
+    a:[
+      "항상 신경 쓰며 철저히 실천하고 있다.",
+      "대부분 실천하는 편이다.",
+      "가끔 생각날 때만 실천한다.",
+      "알기는 하지만 평소에는 잘 실천하지 않는다.",
+      "어떤 예방 수칙이 있는지 잘 모르고 실천하지 않는다."
+    ]
+  },
+  {
+    q:"임산부가 수질오염 물질에 노출될 경우 태아에게 더 큰 위험이 생길 수 있다는 점을 얼마나 알고 있나요?",
+    a:[
+      "태아의 발달에 미칠 수 있는 구체적인 영향까지 알고 있다.",
+      "태아에게 나쁜 영향을 줄 수 있다는 정도는 알고 있다.",
+      "들은 적은 있지만 정확히는 잘 모르겠다.",
+      "성인과 비슷한 수준으로만 영향을 받을 줄 알았다.",
+      "전혀 몰랐다."
     ]
   }
 ];
 
-// 퀴즈 문항과 선택지
+
+// 학생용과 동일한 복습 퀴즈 6문항
 const quizQuestions = [
   {
-    q:"하천이나 지하수가 오염되지 않았더라도 가정에서 쓰는 수돗물에 납이 섞일 수 있는 경로는?",
+    q:"Q. 하천이나 지하수가 오염되지 않았더라도 가정에서 쓰는 수돗물에 납이 섞일 수 있는 경로는?",
     a:[
       "소독에 쓰이는 염소가 물속 성분과 반응해 납으로 변해서 섞인다.",
       "하수처리시설에서 처리된 물이 수돗물 관으로 직접 흘러들어 섞인다.",
       "오래된 수도관이나 건물 내부 배관의 금속 성분이 물속으로 녹아 나온다.",
       "침전지 바닥에 가라앉은 찌꺼기가 다시 떠올라서 수돗물에 섞인다."
     ],
-    c:2
+    c:2,
+    e:"오래된 수도관이나 건물 내부 배관의 금속 성분이 물속으로 녹아 나올 수 있습니다."
   },
   {
-    q:"농경기에 사용한 비료 성분이 빗물에 씻겨 지하수로 유입될 수 있다. 이때 대표적으로 문제가 되는 오염물질은 무엇일까?",
+    q:"Q. 농경기에 사용한 비료 성분이 빗물에 씻겨 지하수로 유입될 수 있다. 이때 대표적으로 문제가 되는 오염물질은 무엇일까?",
     a:["납","질산염","병원성 미생물","유기물"],
-    c:1
+    c:1,
+    e:"비료 성분이 지하수로 유입될 때 대표적으로 문제가 되는 오염물질은 질산염입니다."
   },
   {
-    q:"먹는 물에서 중금속이나 질산염 같은 화학물질 오염이 의심될 때 해야하는 가장 적절한 행동은 무엇일까?",
+    q:"Q. 먹는 물에서 중금속이나 질산염 같은 화학물질 오염이 의심될 때 해야하는 가장 적절한 행동은 무엇일까?",
     a:[
       "물을 그대로 오래 방치한다.",
       "물을 냉장 보관한다.",
       "물을 끓여 마신다.",
       "안전한 대체 식수를 이용한다."
     ],
-    c:3
+    c:3,
+    e:"납이나 질산염 같은 화학물질은 끓인다고 제거되지 않으므로 안전한 대체 식수를 이용해야 합니다."
   },
   {
     q:"페놀이 수도용 원수에 들어가 소독에 쓰이는 염소와 반응하면 페놀의 300~500배에 달하는 불쾌한 냄새를 내며 중추신경계에 독성을 미치는 물질인 ○○가 형성된다. ○○는 무엇인가?",
     a:["클로로페놀","메틸수은","카드뮴","납"],
-    c:0
+    c:0,
+    e:"정답은 클로로페놀입니다."
   },
   {
     q:"일본 화학공장에서 배출된 메틸수은에 오염된 하천의 어패류를 섭취하여 발생하는 질병의 이름은?",
     a:["뎅기열","미나마타병","이타이-이타이병","링고병"],
-    c:1
+    c:1,
+    e:"정답은 미나마타병입니다."
   },
   {
     q:"다음 중 1991년 구미공단 페놀 유출 사건 및 페놀류와 관련된 설명으로 옳지 않은 것은?",
@@ -292,7 +335,8 @@ const quizQuestions = [
       "페놀이 소독용 염소와 반응하면 불쾌한 냄새가 강한 클로로페놀이 형성된다.",
       "클로로페놀은 냄새만 유발할 뿐 인체에 영향을 주지 않는다."
     ],
-    c:3
+    c:3,
+    e:"클로로페놀은 냄새만 유발한다고 단정할 수 없습니다."
   }
 ];
 
@@ -410,8 +454,8 @@ async function loadResponses(){
     const values = [
       i+1,
       dateText,
-      surveyCount+" / 6문항",
-      (quiz.score ?? "-")+" / "+(quiz.total ?? 6)+"점"
+      surveyCount+" / "+preQuestions.length+"문항",
+      (quiz.score ?? "-")+" / "+(quiz.total ?? quizQuestions.length)+"점"
     ];
 
     values.forEach(value=>{
@@ -436,7 +480,6 @@ async function loadResponses(){
 
     deleteBtn.textContent = "삭제";
     deleteBtn.className = "danger";
-
     deleteBtn.onclick = ()=>deleteResponse(r.id,deleteBtn);
 
     deleteTd.appendChild(deleteBtn);
@@ -483,13 +526,11 @@ async function deleteResponse(id,button){
     return;
   }
 
-  // 상세 화면 초기화
   document.getElementById("detail").textContent =
     "표에서 상세 버튼을 누르면 응답 내용을 볼 수 있습니다.";
 
   alert("설문 결과가 삭제되었습니다.");
 
-  // 목록과 응답 개수 갱신
   await loadResponses();
 }
 
@@ -525,10 +566,11 @@ function showDetail(i){
 
   output.push("");
   output.push("━━━━━━━━ 사전 설문 ━━━━━━━━");
+  output.push("※ 사전 설문은 점수화하지 않습니다.");
 
   preQuestions.forEach((question,index)=>{
     output.push("");
-    output.push((index+1)+". "+question.q);
+    output.push(question.q);
     output.push(
       "응답: "+getAnswerText(preQuestions,s.answers,index)
     );
@@ -537,7 +579,7 @@ function showDetail(i){
   output.push("");
   output.push("━━━━━━━━ 복습 퀴즈 ━━━━━━━━");
   output.push("");
-  output.push("퀴즈 점수: "+(q.score ?? "-")+" / "+(q.total ?? 6));
+  output.push("퀴즈 점수: "+(q.score ?? "-")+" / "+(q.total ?? quizQuestions.length));
 
   quizQuestions.forEach((question,index)=>{
     const answer = Array.isArray(q.answers)
@@ -551,7 +593,7 @@ function showDetail(i){
     );
 
     output.push("");
-    output.push((index+1)+". "+question.q);
+    output.push(question.q);
     output.push("응답: "+selected);
 
     if(answer===undefined || answer===null){
@@ -563,9 +605,8 @@ function showDetail(i){
       );
     }
 
-    output.push(
-      "정답: "+question.a[question.c]
-    );
+    output.push("정답: "+question.a[question.c]);
+    output.push("해설: "+question.e);
   });
 
   const detail = document.getElementById("detail");
@@ -593,18 +634,8 @@ function downloadCSV(){
 
   const headers = [
     "제출시각",
-    "사전설문1",
-    "사전설문2",
-    "사전설문3",
-    "사전설문4",
-    "사전설문5",
-    "사전설문6",
-    "퀴즈1",
-    "퀴즈2",
-    "퀴즈3",
-    "퀴즈4",
-    "퀴즈5",
-    "퀴즈6",
+    ...preQuestions.map((_,i)=>"사전설문"+(i+1)),
+    ...quizQuestions.map((_,i)=>"퀴즈"+(i+1)),
     "퀴즈점수",
     "총문항수"
   ];
@@ -621,7 +652,7 @@ function downloadCSV(){
       getAnswerText(preQuestions,s.answers,i)
     );
 
-    const quizAnswers = quizQuestions.map((_,i)=>{
+    const quizAnswers = quizQuestions.map((question,i)=>{
       const answer = getAnswerText(quizQuestions,q.answers,i);
       const selected = Array.isArray(q.answers)
         ? q.answers[i]
@@ -632,7 +663,7 @@ function downloadCSV(){
       }
 
       const isCorrect =
-        Number(selected)===quizQuestions[i].c;
+        Number(selected)===question.c;
 
       return answer+" ("+(isCorrect?"정답":"오답")+")";
     });
